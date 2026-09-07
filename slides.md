@@ -587,10 +587,10 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 
   $$
   \begin{aligned}
-    v_1 + v_2 - (v_3 + v_4) &= -1 \\
-    v_2 + v_3 - (v_1 + v_4) &= 2  \\
-    v_1 + v_3 - (v_2 + v_4) &= 1 \\
-    v_1 + v_2 + \phantom{(}v_3 + v_4\phantom{)} &= -3
+    (v_1 + v_2) - (v_3 + v_4) &= -1 \\
+    (v_2 + v_3) - (v_1 + v_4) &= 2  \\
+    (v_1 + v_3) - (v_2 + v_4) &= 1 \\
+    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= -3
   \end{aligned}
   $$
 </div>
@@ -638,6 +638,15 @@ $2$
 $1$
 </div>
 
+<div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; font-size: 18px;">
+
+  
+  לדוגמה: מעלה אחת אחורה, 2 מעלות ימינה, סיבוב של מעלה אחת, וירידה של 3
+  <br/>
+   (מתעלמים כרגע מהתאמת היחידות בין מעלות לגובה)
+
+</div>
+
 ---
 
 # נסדר את המשתנים לפי הסדר
@@ -645,10 +654,10 @@ $1$
 <div style="position: absolute; left: 25%; top: 50%; transform: translate(-50%, -50%) scale(1.5); background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
   $$
-  \begin{aligned}v_1 + v_2 - (v_3 + v_4) &= -1 \\
-  v_2 + v_3 - (v_1 + v_4) &= 2  \\
-  v_1 + v_3 - (v_2 + v_4) &= 1 \\
-  v_1 + v_2 + \phantom{(}v_3 + v_4\phantom{)} &= -3\end{aligned}
+  \begin{aligned}(v_1 + v_2) - (v_3 + v_4) &= -1 \\
+  (v_2 + v_3) - (v_1 + v_4) &= 2  \\
+  (v_1 + v_3) - (v_2 + v_4) &= 1 \\
+  \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= -3\end{aligned}
   $$
 </div>
 
@@ -668,39 +677,15 @@ $1$
 
   $$
   \begin{aligned}
-  v_1 + v_2 - (v_3 + v_4) &= -1 \\
-  v_2 + v_3 - (v_1 + v_4) &= 2  \\
-  v_1 + v_3 - (v_2 + v_4) &= 1 \\
-  v_1 + v_2 + v_3 + v_4 &= -3
+  (v_1 + v_2) - (v_3 + v_4) &= -1 \\
+  (v_2 + v_3) - (v_1 + v_4) &= 2  \\
+  (v_1 + v_3) - (v_2 + v_4) &= 1 \\
+  \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= -3
   \end{aligned}
   $$
   </div>
 
   <div v-click="2" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
-
-  $$
-  \begin{aligned}
-  v_1 + v_2 - v_3 - v_4 &= -1 \\
-  v_2 + v_3 - (v_1 + v_4) &= 2  \\
-  v_1 + v_3 - (v_2 + v_4) &= 1 \\
-  v_1 + v_2 + v_3 + v_4 &= -3
-  \end{aligned}
-  $$
-  </div>
-
-  <div v-click="3" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
-
-  $$
-  \begin{aligned}
-  v_1 + v_2 - v_3 - v_4 &= -1 \\
-  v_2 + v_3 - v_1 - v_4 &= 2  \\
-  v_1 + v_3 - (v_2 + v_4) &= 1 \\
-  v_1 + v_2 + v_3 + v_4 &= -3
-  \end{aligned}
-  $$
-  </div>
-
-  <div v-click="4" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
   $$
   \begin{aligned}
@@ -712,7 +697,7 @@ $1$
   $$
   </div>
 
-  <div v-click="5" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
+  <div v-click="3" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
   $$
   \begin{aligned}
@@ -724,7 +709,7 @@ $1$
   $$
   </div>
 
-  <div v-click="6" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
+  <div v-click="4" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
   $$
   \begin{aligned}
