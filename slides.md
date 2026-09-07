@@ -40,7 +40,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
   <video src="/dragon-drone-show.mp4" autoplay loop muted playsinline style="width: 1000px; border-radius: 12px;"></video>
 </div>
 
----
+<!-- ---
 
 # רובוטים מעופפים
 
@@ -53,7 +53,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"  
     allowfullscreen>
   </iframe>
-</div>
+</div> -->
 
 
 ---
@@ -186,7 +186,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
   </div>
 
   <div style="position: relative;">
-    <video src="/drone-sketch.mp4" autoplay loop muted playsinline style="display: block; width: 2000px; border-radius: 12px;"></video>
+    <video src="/drone-sketch-trimmed.mp4" autoplay loop muted playsinline style="display: block; width: 2000px; border-radius: 12px;"></video>
     <video v-click="1" src="/drone-office.mp4" autoplay loop muted playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"></video>
     <video v-click="2" src="/drone-dotcount.mp4" autoplay loop muted playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"></video>
     <video v-click="3" src="/drone-sim-2025.mp4" autoplay loop muted playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"></video>
