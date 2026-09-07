@@ -196,7 +196,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 ---
 
-# האם מה שראינו בסרטון הוא בכלל רובוט? 🤔
+# האם מה שראינו הוא בכלל רובוט? 🤔
 
 <div class="flex flex-col items-center justify-center h-full" style="direction: rtl; text-align: center;">
 
@@ -545,13 +545,15 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 <div v-motion v-click
   :initial="{ y: 550, opacity: 0 }"
   :enter="{ y: 390, opacity: 1 }"
-  style="font-size: 25px; text-align: center;"
+  style="font-size: 15px; text-align: center;"
 >
 
   נסמן את מהירויות המנועים ב- 
   $v_1, v_2, v_3$ 
   ו-
   $v_4$.
+  <br/>
+  האפס יהיה המהירות שתשאיר את הרחפן במקום. מספר  שלילי משמעותו האטה וחיובי האצה.
 
 </div>
 
@@ -564,14 +566,15 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 </div>
 
 
-<div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%) scale(1.7);">
+<div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -30%) scale(1.5);">
 
   $$
   \begin{aligned}
-    v_1 + v_2 - (v_3 + v_4) &= \text{נטיה קדימה} \\
-    v_2 + v_3 - (v_1 + v_4) &= \text{נטיה ימינה} \\
-    v_1 + v_3 - (v_2 + v_4) &= \text{סבסוב} \\
-    v_1 + v_2 + \phantom{(}v_3 + v_4\phantom{)} &= \text{עליה למעלה}
+    \overbrace{(v_1 + v_2)}^{\text{  אחוריים}} 
+    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \text{נטיה קדימה} \\[.3cm]
+    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \text{נטיה ימינה} \\[.3cm]
+    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \text{סבסוב} \\[.3cm]
+    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= \text{עליה למעלה}
   \end{aligned}
   $$
 </div>
