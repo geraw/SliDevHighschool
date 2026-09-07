@@ -641,7 +641,7 @@ $1$
 <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; font-size: 18px;">
 
   
-  לדוגמה: מעלה אחת אחורה, 2 מעלות ימינה, סיבוב של מעלה אחת, וירידה של 3
+  משמעות המספרים: מעלה אחת אחורה, 2 מעלות ימינה, סיבוב של מעלה אחת, וירידה של 3
   <br/>
    (מתעלמים כרגע מהתאמת היחידות בין מעלות לגובה)
 
@@ -703,18 +703,6 @@ $1$
   \begin{aligned}
   v_1 + v_2 - v_3 - v_4 &= -1 \\
   -v_1 + v_2 + v_3 - v_4 &= 2  \\
-  v_1 + v_3 - v_2 - v_4 &= 1 \\
-  v_1 + v_2 + v_3 + v_4 &= -3
-  \end{aligned}
-  $$
-  </div>
-
-  <div v-click="4" style="position: absolute; inset: 0; background-color:rgb(241, 241, 221); padding: 5px 10px;">
-
-  $$
-  \begin{aligned}
-  v_1 + v_2 - v_3 - v_4 &= -1 \\
-  -v_1 + v_2 + v_3 - v_4 &= 2  \\
   v_1 - v_2 + v_3 - v_4 &= 1 \\
   v_1 + v_2 + v_3 + v_4 &= -3
   \end{aligned}
@@ -724,6 +712,13 @@ $1$
   </div>
 </div>
 
+<div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; font-size: 18px;">
+
+  כל הפעולות שנבצע שומרות על קבוצת הפתרונות של המערכת
+  <br/>
+  <span style="font-size: 16px;">כלומר: כל פתרון של המערכת לפני הפעולה הוא גם פתרון של המערכת אחריה, ולהפך</span>
+
+</div>
 
 ---
 
