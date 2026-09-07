@@ -581,7 +581,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 
 ---
  
-# דוגמה מספרית
+# דוגמא למערכת המשוואות שפותרים כדי לייצב את הרחפן
 
 <div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%) scale(1.7);">
 
@@ -724,7 +724,7 @@ $1$
 
 # נחסר ונחבר שורות
 
-<div style="position: absolute; left: 20%; top: 160px; transform: translate(-50%, -50%) scale(1.5); background-color:rgb(241, 241, 221); padding: 5px 10px;">
+<div style="position: absolute; left: 21%; top: 160px; transform: translate(-50%, -50%) scale(1.5); background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
   $$
   \begin{aligned}
@@ -739,7 +739,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 380px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 280px; top: 290px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
@@ -749,7 +749,7 @@ $1$
   :initial="{ x: 600, opacity: 0 }"
   :enter="{ x: -600, opacity: 1 }" >
 
-  <div style="position: relative; right: -730px; top: 290px; transform: translate(-50%, -50%) scale(1.5); width: 460px;">
+  <div style="position: absolute; right: -730px; top: 290px; transform: translate(-50%, -50%) scale(1.5);">
 
   <div style="background-color:rgb(241, 241, 221); padding: 5px 10px;">
 
@@ -824,7 +824,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 280px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 280px; top: 280px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
@@ -871,7 +871,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 260px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 260px; top: 280px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
@@ -918,7 +918,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 320px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 320px; top: 280px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
@@ -962,7 +962,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 320px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 320px; top: 280px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
@@ -1009,7 +1009,7 @@ $1$
 <div v-motion
   :initial="{ x: -20, opacity: 0 }"
   :enter="{ x: 0, opacity: 1 }"
-  style="position: absolute; left: 330px; top: 260px; transform: translate(-50%, -50%); font-size: 70px;">
+  style="position: absolute; left: 310px; top: 280px; transform: translate(-50%, -50%); font-size: 70px;">
 
   ↳
 </div>
