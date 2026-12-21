@@ -1,3 +1,7 @@
 {
-    "slidev.preview-sync": true
+    "slidev.preview-sync": true,
+    "slidev.include": [
+        "yud.md",
+        "yudbet.md"
+    ]
 }

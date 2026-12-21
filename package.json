@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "slidev --open",
-    "build": "slidev build",
-    "export": "slidev export"
+    "yud": "slidev yud.md --open",
+    "yudbet": "slidev yudbet.md --open",
+    "build:yud": "slidev build yud.md --out dist/yud",
+    "build:yudbet": "slidev build yudbet.md --out dist/yudbet",
+    "export:yud": "slidev export yud.md --output yud.pdf",
+    "export:yudbet": "slidev export yudbet.md --output yudbet.pdf"
   },
   "dependencies": {
     "@slidev/cli": "^52.19.1",

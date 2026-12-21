@@ -22,7 +22,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 <div class="absolute bottom-10" style="text-align: center;">
   <h1 style="color:rgb(238, 234, 209);">איך פועל רובוט מעופף?</h1>
-  <h2>פתרון משוואות בשמיים</h2>
+  <h2>פיזיקה ובקרה בשמיים</h2>
 </div>
 
 ---
@@ -90,50 +90,6 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
   <video src="/drone-warehouse.mp4" autoplay loop muted playsinline style="width: 2000px; border-radius: 12px;"></video>
 
 </div>
-
----
-
-# מרכיבים כל רחפן ביד
-
-<div class="flex items-center justify-center gap-8" style="direction: rtl; position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%);">
-
-  <div style="text-align: right; width: 800px;" class="text-xl leading-relaxed space-y-4">
-    <p>בעמדת עבודה, מרכיבים ידנית את הזרועות, המנועים, מודול התאורה ומודול התקשורת של כל רחפן</p>
-  </div>
-
-  <video src="/drone-workbench.mp4" autoplay loop muted playsinline style="width: 2000px; border-radius: 12px;"></video>
-
-</div>
-
----
-
-# סוגרים את המעטפת
-
-<div class="flex items-center justify-center gap-8" style="direction: rtl; position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%);">
-
-  <div style="text-align: right; width: 800px;" class="text-xl leading-relaxed space-y-4">
-    <p>מרכיבים ומברגים מכסה מגן מעל הרכיבים, כדי להגן עליהם</p>
-  </div>
-
-  <video src="/drone-shell.mp4" autoplay loop muted playsinline style="width: 2000px; border-radius: 12px;"></video>
-
-</div>
-
----
-
-# ולבסוף, המדחפים
-
-<div class="flex items-center justify-center gap-8" style="direction: rtl; position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%);">
-
-  <div style="text-align: right; width: 800px;" class="text-xl leading-relaxed space-y-4">
-    <p>מתקינים את ארבעת המדחפים - המנועים החזקים האלה מסוגלים להעלות את הרחפן במהירות של עד 8 מטר לשנייה</p>
-    <p v-click>וכעת הרחפן מוכן להצטרף למערך של האלף</p>
-  </div>
-
-  <video src="/drone-propeller.mp4" autoplay loop muted playsinline style="width: 2000px; border-radius: 12px;"></video>
-
-</div>
-
 ---
 
 # מה יש בתוך כל רחפן?
@@ -311,6 +267,39 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 ---
 
+# איך רחפן מתרומם? החוק השלישי של ניוטון
+
+<div class="flex items-center justify-center gap-8" style="direction: rtl; position: absolute; top: 58%; left: 50%; transform: translate(-50%, -50%);">
+
+  <div style="text-align: right; width: 900px;" class="text-xl leading-relaxed space-y-5">
+
+  המדחף דוחף אוויר כלפי מטה, ולכן האוויר דוחף את המדחף כלפי מעלה - זהו <b>כוח הדחף</b>
+
+  <div v-click>
+
+  הדחף גדל עם ריבוע מהירות הסיבוב: $F = k\,\omega^2$ <br>
+  <span class="text-base opacity-80">כדי להכפיל את הכוח, מספיק להגביר את המהירות פי $\sqrt{2}\approx 1.41$</span>
+
+  </div>
+  <div v-click>
+
+  ריחוף במקום: סכום הכוחות מתאפס, $4F = mg$ <br>
+  <span class="text-base opacity-80">רחפן של 400 גרם צריך כ-1 ניוטון מכל מנוע, בערך המשקל של חפיסת חמאה קטנה</span>
+
+  </div>
+  <div v-click>
+
+  מגבירים את כל ארבעת המנועים ← $4F > mg$ ← הרחפן מאיץ כלפי מעלה
+
+  </div>
+  </div>
+
+  <video src="/drone-closeup-hover.mp4" autoplay loop muted playsinline style="width: 1400px; border-radius: 12px;"></video>
+
+</div>
+
+---
+
 # מה עושים כשהטיסן נוטה יותר מדי ימינה?
 
 <div style="position: absolute; left: 50%; transform: translateX(-50%); top: 120px;">
@@ -417,6 +406,82 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 ---
 
+# נקודה למחשבה
+
+<div class="flex flex-col items-center justify-center" style="direction: rtl;">
+  <div v-click>
+    <h2>הפרש המהירויות בין המנועים יוצר כוח</h2>
+  </div>
+
+  <div v-click class="my-8">
+    <img src="/nadneda.svg" style="width: 350px;">
+  </div>
+
+  <div>
+    <h2 v-click>האם הכוח פרופורציונאלי ל:</h2>
+    <ul class="list-none">
+      <p v-click>🤔 זווית?</p>
+      <p v-click>🤔 מהירות שבה הזווית משתנה?</p>
+      <div v-click>
+        <span v-mark="{ at: 8, color: 'red', type: 'circle' }">
+          🤔 תאוצה (קצב שינוי המהירות) של הזווית?
+        </span>
+      </div>
+    </ul>
+  </div>
+
+
+
+</div>
+
+<div v-click style="position: absolute; left: 85%; top: 60%; transform: translate(-50%, -50%); text-align: center;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" 
+          style="width: 200px;">
+    <h2>סר אייזק ניוטון</h2>
+</div>
+  
+---
+
+# החוק השני של ניוטון, גרסת הסיבוב
+
+<div class="flex items-start justify-center gap-12" style="direction: rtl; margin-top: 30px;">
+
+  <div class="text-xl leading-relaxed space-y-5" style="width: 520px;">
+
+  הפרש הדחף $\Delta F$ בין שני צדי הרחפן, במרחק $d$ מהמרכז, יוצר <b>מומנט כוח</b>:
+
+
+  $$
+  \tau = \Delta F \cdot d
+  $$
+
+  <p v-click>והמומנט קובע את <b>התאוצה הזוויתית</b>, לא את הזווית עצמה!</p>
+  <p v-click>המשמעות: גם אחרי שהרחפן חזר לזווית אפס, הוא ממשיך להסתובב מכוח האינרציה</p>
+  <p v-click>💡 בדיוק כמו ברכב: דוושת הגז קובעת את התאוצה, לא את המקום</p>
+
+  </div>
+
+  <div class="analogy">
+
+  | תנועה בקו ישר | תנועה סיבובית |
+  | :---: | :---: |
+  | מקום $x$ | זווית $\theta$ |
+  | כוח $F$ | מומנט $\tau$ |
+  | מסה $m$ | מומנט התמד $I$ |
+  | $F = m\,a$ | $\tau = I\,\alpha$ |
+
+  </div>
+
+</div>
+
+<style>
+.analogy table { font-size: 22px; margin-top: 10px; }
+.analogy th, .analogy td { padding: 10px 26px !important; white-space: nowrap; }
+.analogy tr:last-child td { color: #1e5fd9; font-weight: 700; }
+</style>
+
+---
+
 # מה יקרה אם כל המדחפים יפעלו באותו הכיוון?
 
 <div v-click>
@@ -447,6 +512,12 @@ width="800" height="400"
 allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/e79a07b4d48e49009d8ade1df7abc109/embed?autostart=1&preload=1&transparent=1"> </iframe> 
 </div>
 
+</div>
+
+<div v-click class="text-xl" style="position: absolute; bottom: 30px; width: 90%; right: 5%; direction: rtl; text-align: center; background: rgba(255,255,255,0.85); border-radius: 8px; padding: 6px;">
+  <b>מומנט תגובה:</b> המנוע מסובב את הרוטור לכיוון אחד, ולכן הרוטור מסובב את המנוע, ואיתו את כל גוף המסוק, לכיוון ההפוך
+  <br>
+  זה החוק השלישי של ניוטון, בגרסת הסיבוב. המדחף בזנב יוצר מומנט נגדי שמבטל את הסיבוב
 </div>
 
 
@@ -518,6 +589,39 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 </div>
 
 ---
+clicks: 3
+---
+
+# איך הרחפן זז קדימה? מפרקים את הכוח
+
+<div class="flex items-center justify-center gap-6" style="direction: rtl; margin-top: 10px;">
+
+  <div class="text-xl leading-relaxed space-y-6" style="width: 470px;">
+
+  כדי לזוז קדימה, הרחפן קודם כל <b>נוטה</b> קדימה, וכך גם כוח הדחף נוטה
+
+  <p v-click="1">את הדחף מפרקים לרכיב אנכי ולרכיב אופקי:</p>
+
+  <div v-click="2">
+
+  $F\cos\theta = mg$ <span class="text-base opacity-70">(לא נופלים)</span><br>
+  $F\sin\theta = ma$ <span class="text-base opacity-70">(מאיצים קדימה)</span><br>
+  <span class="text-2xl" style="color:#c62828;">$a = g\tan\theta$</span>
+
+  </div>
+
+  <div v-click="3" class="text-lg space-y-1">
+    <p>נטייה של 10° ← תאוצה של כ-1.7 מטר לשנייה בריבוע</p>
+    <p>נטייה של 30° ← כ-5.7 מטר לשנייה בריבוע, וצריך <b>15% יותר דחף</b> כדי לא לאבד גובה</p>
+  </div>
+
+  </div>
+
+  <ForceDiagram :angle="25" :step="$clicks" :scale="1.05" />
+
+</div>
+
+---
 
 # מה אם הרחפן סוטה בכל הכיוונים בבת אחת? 😱
 
@@ -566,7 +670,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 </div>
 
 
-<div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -30%) scale(1.5);">
+<div style="position: absolute; left: 70%; top: 47%; transform: translate(-50%, -50%) scale(1.35);">
 
   $$
   \begin{aligned}
@@ -579,107 +683,248 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
   $$
 </div>
 
----
- 
-# דוגמא למערכת המשוואות שפותרים כדי לייצב את הרחפן
+<div v-click class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center;">
 
-<div style="position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%) scale(1.7);">
+  רגע, הדחף הוא $k\,\omega^2$ ולא ליניארי! אבל אנחנו מודדים את $v_i$ כשינוי קטן סביב מהירות הריחוף, ובשינוי קטן כל פונקציה נראית כמו קו ישר (זה בדיוק מה שהנגזרת אומרת)
+
+</div>
+
+---
+
+# מהפקודות למנועים: הופכים את המערכת
+
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: 10px;">
+  המחשב יודע מה הוא <b>רוצה</b> (קדימה, ימינה, סבסוב, עליה) - וצריך לדעת כמה לתת לכל מנוע
+</div>
+
+<div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(1.5);">
 
   $$
   \begin{aligned}
-    (v_1 + v_2) - (v_3 + v_4) &= -1 \\
-    (v_2 + v_3) - (v_1 + v_4) &= 2  \\
-    (v_1 + v_3) - (v_2 + v_4) &= 1 \\
-    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= -3
+    v_1 &= \tfrac14\big(\text{עליה} + \text{קדימה} - \text{ימינה} + \text{סבסוב}\big) \\[.15cm]
+    v_2 &= \tfrac14\big(\text{עליה} + \text{קדימה} + \text{ימינה} - \text{סבסוב}\big) \\[.15cm]
+    v_3 &= \tfrac14\big(\text{עליה} - \text{קדימה} + \text{ימינה} + \text{סבסוב}\big) \\[.15cm]
+    v_4 &= \tfrac14\big(\text{עליה} - \text{קדימה} - \text{ימינה} - \text{סבסוב}\big)
   \end{aligned}
   $$
 </div>
 
-<div style="position: absolute; left: 20%; top: 50%; transform: translate(-50%, -50%);">
-  <img src="/fix-all-dirs.svg" width="300">
-</div>
-
-<div v-motion
-  :initial="{ y: 50, opacity: 0 }"
-  :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 175px; top: 315px; font-size: 20px;color:  #0077cc; "
->
-
-$-3$
-</div>
-
-
-<div v-motion
-  :initial="{ y: 50, opacity: 0 }"
-  :enter="{ y: 0, opacity: 1 }"
- style="position: absolute; left: 220px; top: 290px; font-size: 20px;color:  #0077cc; "
->
-
-$-1$
-</div>
-
-
-<div v-motion
-  :initial="{ y: 50, opacity: 0 }"
-  :enter="{ y: 0, opacity: 1 }"
- style="position: absolute; left: 300px; top: 220px; font-size: 20px;color:  #0077cc; "
->
-
-$2$
-</div>
-
-
-<div v-motion
-  :initial="{ y: 50, opacity: 0 }"
-  :enter="{ y: 0, opacity: 1 }"
- style="position: absolute; left: 210px; top: 160px; font-size: 20px;color:  #0077cc; "
->
-
-$1$
-</div>
-
-<div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; font-size: 18px;">
-
-  
-  משמעות המספרים: מעלה אחת אחורה, 2 מעלות ימינה, סיבוב של מעלה אחת, וירידה של 3
-  <br/>
-   (מתעלמים כרגע מהתאמת היחידות בין מעלות לגובה)
-
+<div v-click class="text-lg" style="position: absolute; bottom: 40px; width: 88%; right: 6%; direction: rtl; text-align: center;">
+  את מערכת המשוואות פותרים פעם אחת, מראש (למשל באלגוריתם החילוץ של גאוס), ובזמן הטיסה רק מציבים בנוסחה
+  <br>
+  <b>השאלה הקשה באמת: מאיפה המחשב יודע כמה "קדימה" או "ימינה" צריך?</b>
 </div>
 
 ---
-clicks: 8
----
 
-# מסדרים ופותרים את המערכת
+# מעגל משוב סגור
 
-<EliminationDemo />
-
----
-
-# רחפן פותר את המשוואות האלה מאות פעמים בשניה
-
-<div style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%) scale(3);">
+<div style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(2.5);">
 
 ```mermaid
-graph TB
+flowchart LR
     classDef sensor fill:#e1f5fe
     classDef rotor fill:#ffecb3
     classDef drone fill:#f8bbd0
+    classDef ctrl fill:#dcedc8
+    classDef dist fill:#eeeeee
 
-    S1[חיישן גובה]:::sensor --> D
-    S2[חיישני זווית]:::sensor --> D
-    RC[שלט רחוק] --> D
-    CAM[מצפן]:::sensor --> D
-    
-    D[מחשב הטיסה]:::drone --> R1[מנוע 1]:::rotor
-    D --> R2[מנוע 2]:::rotor
-    D --> R3[מנוע 3]:::rotor
-    D --> R4[מנוע 4]:::rotor
-
-    style D font-weight:bold
+  T([זווית רצויה]) --> E((השוואה))
+    E -->|שגיאה| C[בקר PID]:::ctrl
+    C -->|פקודות| M[4 מנועים]:::rotor
+    M -->|מומנטים| P[הרחפן]:::drone
+    W[רוח והפרעות]:::dist -.-> P
+    P -->|זווית בפועל| S[חיישנים]:::sensor
+    S -->|זווית נמדדת| E
 ```
-</div>    
+</div>
+
+<div class="text-xl leading-relaxed" style="position: absolute; bottom: 45px; width: 88%; right: 6%; direction: rtl; text-align: right;">
+  <p v-click><b>מעגל פתוח:</b> "תפעיל את המנוע השמאלי חזק יותר למשך חצי שנייה" - ומקווים לטוב</p>
+  <p v-click><b>מעגל סגור:</b> מודדים ← משווים ליעד ← מתקנים ← מודדים שוב... מאות פעמים בשנייה</p>
+  <p v-click>זה בדיוק מה שהופך את הרחפן ל<b>רובוט</b>: הוא מגיב למה שקורה בפועל</p>
+</div>
+
+---
+
+# החיישנים: איך הרחפן יודע מה הזווית שלו?
+
+<div class="flex items-center justify-center gap-10" style="direction: rtl; margin-top: 10px;">
+
+  <div class="text-lg leading-relaxed space-y-4" style="width: 600px;">
+    <p v-click>⚖️ <b>מד תאוצה</b> - מסה זעירה על קפיץ בתוך השבב. לפי חוק הוק, ההתארכות של הקפיץ מגלה את התאוצה. כשהרחפן במנוחה הוא מודד את כוח הכובד, וכך יודע איפה "למטה"</p>
+    <p v-click>🌀 <b>ג'ירוסקופ</b> - מסה זעירה שרוטטת כל הזמן. כשהשבב מסתובב, כוח קוריוליס מסיט אותה הצידה, וכך נמדדת מהירות הסיבוב</p>
+    <p v-click>🌡️ <b>ברומטר</b> - לחץ האוויר יורד ככל שעולים, וכך נמדד הגובה. <b>GPS</b> מודד את המיקום</p>
+    <p v-click>🤝 הג'ירוסקופ מהיר אבל "נסחף" עם הזמן, ומד התאוצה לא נסחף אבל רועש מהרעידות של המנועים. המחשב משלב את שניהם</p>
+  </div>
+
+  <div class="text-center" style="width: 260px;">
+    <img src="/apollo-imu.jpg" style="width: 260px; border-radius: 8px;">
+    <p class="text-sm opacity-80">יחידת החיישנים של חללית אפולו (שנות ה-60). היום כל זה נכנס לשבב של כמה מילימטרים, שנמצא גם בטלפון שלכם</p>
+  </div>
+
+</div>
+
+---
+
+# בקר P: תיקון פרופורציונלי
+
+<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
+
+  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
+
+  הרעיון הפשוט ביותר: ככל שהשגיאה גדולה יותר, כך מתקנים חזק יותר
+
+
+  $$
+  \tau = -K_p\,\theta
+  $$
+
+  <div v-click>
+
+  זה בדיוק <b>חוק הוק</b> של קפיץ: $F = -kx$
+
+  </div>
+  <div v-click>
+
+  ולכן $I\,\ddot\theta = -K_p\,\theta$ היא משוואה של <b>תנודה הרמונית</b>, עם תדירות זוויתית $\omega = \sqrt{K_p / I}$
+
+  </div>
+
+  <p v-click style="color:#c62828;">הרחפן מתנדנד לנצח! 😵‍💫</p>
+
+  </div>
+
+  <ResponsePlot preset="p" />
+
+</div>
+
+---
+clicks: 3
+---
+
+# בקר D: בולם זעזועים
+
+<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
+
+  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
+
+  מוסיפים תיקון שתלוי ב<b>מהירות</b> הסיבוב, כמו חיכוך או בולם זעזועים במכונית:
+
+
+  $$
+  \tau = -K_p\,\theta - K_d\,\dot\theta
+  $$
+
+  <p v-click="1">ריסון חלש ← עדיין מתנדנד, אבל דועך</p>
+  <p v-click="2">ריסון קריטי ← חוזר הכי מהר, בלי לעבור את היעד</p>
+  <p v-click="3">ריסון יתר ← איטי, "כמו לזוז בתוך דבש"</p>
+
+  </div>
+
+  <ResponsePlot preset="d" :show="$clicks" />
+
+</div>
+
+---
+clicks: 3
+---
+
+# בקר I: הזיכרון
+
+<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
+
+  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
+
+  נניח שנושבת <b>רוח קבועה</b>, או שהסוללה מותקנת קצת עקום
+
+  <div v-click="1">
+
+  בקר PD מגיע לשיווי משקל שבו "הקפיץ" מאזן את הרוח, ונשארת שגיאה קבועה: $\theta = \tau_{\text{רוח}}/K_p$
+
+  </div>
+  <div v-click="2">
+
+  הפתרון: <b>לצבור</b> את השגיאה לאורך זמן, כלומר אינטגרל!
+
+
+  $$
+  \tau = -K_p\,\theta - K_d\,\dot\theta - K_i\!\int \theta\, dt
+  $$
+
+  </div>
+
+  <p v-click="3">כל עוד יש שגיאה, האינטגרל ממשיך לגדול, עד שהוא מבטל את הרוח לגמרי</p>
+
+  </div>
+
+  <ResponsePlot preset="i" :show="$clicks >= 2 ? 2 : 1" />
+
+</div>
+
+---
+
+# בקר PID: עבר, הווה ועתיד
+
+<div style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(1.9);">
+
+  $$
+  u(t) = \underbrace{K_p\, e(t)}_{\text{הווה}}
+       + \underbrace{K_i \int_0^t e\,dt}_{\text{עבר}}
+       + \underbrace{K_d\, \frac{de}{dt}}_{\text{עתיד}}
+  $$
+</div>
+
+<div class="text-xl leading-relaxed space-y-3" style="position: absolute; bottom: 60px; width: 88%; right: 6%; direction: rtl; text-align: right;">
+  <p v-click><b>P</b> - כמה רחוק אני מהיעד עכשיו?</p>
+  <p v-click><b>I</b> - כמה זמן אני כבר רחוק מהיעד?</p>
+  <p v-click><b>D</b> - לאן אני הולך, ובאיזו מהירות?</p>
+  <p v-click>🎓 נגזרת ואינטגרל, בדיוק מה שלומדים בכיתה י"ב, רצים בתוך כל רחפן מאות פעמים בשנייה</p>
+</div>
+
+---
+
+# נסו בעצמכם 🎮
+
+<div style="margin-top: -6px;">
+  <PidSimulator :kp="10" :ki="0" :kd="0" />
+</div>
+
+<div class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center;">
+  מה קורה כש-P גדול מאוד? כש-D גדול מאוד? מה קורה עם רוח קבועה, עם I ובלעדיו?
+</div>
+
+---
+
+# מעגלים בתוך מעגלים
+
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: 6px;">
+  כל לולאה נותנת יעד ללולאה שבתוכה
+</div>
+
+<div class="cascade" style="direction: rtl; margin-top: 40px;">
+  <div class="box" v-click>📍 <b>מיקום</b><br><span>"אני צריך להגיע לנקודה הבאה במופע"</span></div>
+  <div class="arrow" v-click="1">←</div>
+  <div class="box" v-click>🚀 <b>מהירות</b><br><span>"צריך להאיץ ימינה"</span></div>
+  <div class="arrow" v-click="2">←</div>
+  <div class="box" v-click>📐 <b>זווית</b><br><span>"צריך לנטות ימינה"</span></div>
+  <div class="arrow" v-click="3">←</div>
+  <div class="box" v-click>🌀 <b>קצב סיבוב</b><br><span>"צריך להסתובב ימינה"</span></div>
+  <div class="arrow" v-click="4">←</div>
+  <div class="box motors" v-click>⚙️ <b>מנועים</b><br><span>"להגביר את השמאליים"</span></div>
+</div>
+
+<div v-click class="text-lg" style="direction: rtl; text-align: center; margin-top: 40px;">
+  הלולאות הפנימיות מהירות מאוד (אלפי פעמים בשנייה), והחיצוניות איטיות יותר (עשרות פעמים בשנייה)
+</div>
+
+<style>
+.cascade { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.cascade .box { background: #f1f1dd; border-radius: 10px; padding: 12px 14px; text-align: center; font-size: 19px; width: 150px; }
+.cascade .box span { font-size: 14px; opacity: 0.85; }
+.cascade .box.motors { background: #ffecb3; }
+.cascade .arrow { font-size: 28px; color: #888; }
+</style>
 
 ---
 
@@ -690,98 +935,53 @@ graph TB
 
 <div>
   <div v-click>
-    <h2 style="width: 250px">תשעת הפרקים של אמנות המתמטיקה</h2>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/%E4%B9%9D%E7%AB%A0%E7%AE%97%E8%A1%93%E7%B4%B0%E8%8D%89%E5%9C%96%E8%AA%AA.jpg" style="width: 250px; height: 300px">
-    <p style="text-align: center; width:250px">כתב סיני עתיק בן 2000 שנה!</p>
+    <h2 style="text-align: center;">ג'יימס וואט<br>1788</h2>
+    <img src="/centrifugal-governor.png" style="width: 250px; height: 240px; object-fit: contain;">
+    <p style="text-align: center; width:250px">הווסת הצנטריפוגלי: מעגל משוב מכני ששמר על מהירות קבועה של מנוע הקיטור</p>
   </div>
 </div>
 
 <div>
   <div v-click>
-    <h2 style="text-align: center;">קרל פרידריך גָּאוּס <br> 1777-1855</h2>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Carl_Friedrich_Gauss.jpg" style="width: 250px; height: 300px">
-    <p style="text-align: center; width:250px"> אלגוריתם החילוץ של גָּאוּס</p>
+    <h2 style="text-align: center;">ג'יימס קלרק מקסוול<br>1868</h2>
+    <img src="/maxwell.jpg" style="width: 250px; height: 240px; object-fit: cover;">
+    <p style="text-align: center; width:250px">המאמר "על ווסתים": הניתוח המתמטי הראשון של יציבות במעגל משוב</p>
   </div>
 </div>
 
 <div>
   <div v-click>
-    <h2 style="text-align: center;">מחשב  <br> ARM Cortex-M3</h2>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/STM32F100C4T6B-HD.jpg" style="width: 250px; height: 300px">
-    <p style="text-align: center; width:250px"> 24 מיליון פעולות חשבון בשנייה</p>
+    <h2 style="text-align: center;">ניקולאס מינורסקי<br>1922</h2>
+    <img src="/minorsky.jpg" style="width: 250px; height: 240px; object-fit: cover;">
+    <p style="text-align: center; width:250px">ניסח את בקר ה-PID כדי לנווט ספינות באופן אוטומטי</p>
   </div>
 </div>
 
 </div>
 
----
-
-# נקודה למחשבה
-
-<div class="flex flex-col items-center justify-center" style="direction: rtl;">
-  <div v-click>
-    <h2>הפרש המהירויות בין המנועים יוצר כוח</h2>
-  </div>
-
-  <div v-click class="my-8">
-    <img src="/nadneda.svg" style="width: 350px;">
-  </div>
-
-  <div>
-    <h2 v-click>האם הכוח פרופורציונאלי ל:</h2>
-    <ul class="list-none">
-      <p v-click>🤔 זווית?</p>
-      <p v-click>🤔 מהירות שבה הזווית משתנה?</p>
-      <div v-click>
-        <span v-mark="{ at: 8, color: 'red', type: 'circle' }">
-          🤔 תאוצה (קצב שינוי המהירות) של הזווית?
-        </span>
-      </div>
-    </ul>
-  </div>
-
-
-
-</div>
-
-<div v-click style="position: absolute; left: 85%; top: 60%; transform: translate(-50%, -50%); text-align: center;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" 
-          style="width: 200px;">
-    <h2>סר אייזק ניוטון</h2>
-</div>
-  
 ---
 
 # סיכום
 
 <br>
 
-## רובוט הוא מכונה המסוגלת להתמודד עם מציאות בלתי ידועה מראש
- 
-<br>
-
-## רובוטים מעופפים יכולים לשלוט בכיוון ובגובה על ידי שינוי מהירות המנועים
-  #### ההפרש בין המנועים הקדמיים לאחוריים מייצר זווית קדימה או אחורה  
-  #### ההפרש בין המנועים השמאליים לימיניים מייצר זווית שמאלה או ימינה
-  #### ההפרש בין המנועים המסתובבים עם כיוון השעון לשניים האחרים מייצר סיבסוב
-  #### סכום מהירויות המנועים יוצר כוח כלפי מעלה או מטה  
+## רובוט הוא מכונה שמגיבה למציאות: מודדת, משווה ומתקנת
+  #### זה מעגל המשוב הסגור, וזה מה שמבדיל רובוט ממכונה שרק מבצעת תוכנית
 
 <br>
 
-## המחשב של הרחפן פותר משוואות מאות פעמים בשניה
-  #### כך הוא מנצל את דרגות החופש כדי לתקן שגיאות בכל הכיוונים בבת אחת
-
+## רחפן הוא שיעור בפיזיקה
+  #### המדחף דוחף אוויר למטה והאוויר דוחף אותו למעלה (החוק השלישי של ניוטון)
+  #### הפרש הדחף יוצר מומנט, והמומנט קובע את התאוצה הזוויתית ($\tau = I\alpha$)
+  #### הטיית הדחף יוצרת תנועה קדימה ($a = g\tan\theta$)
 
 <br>
 
-## הכל בנוי על מתמטיקה שהתפתחה במשך שנים רבות
-
-  #### אם אתם רוצים לעסוק במדע או הנדסה, אני מציע להתרכז במתמטיקה
-  #### זה נכון גם בתחום התוכנה והאלקטרוניקה
-
+## בקר PID: קפיץ, בולם זעזועים וזיכרון
+  #### נגזרת ואינטגרל מכיתה י"ב מייצבים כל רחפן, רכב אוטונומי וטייס אוטומטי
 
 <div style="position: absolute; left: 40px; top: 270px; text-align: center;">
-    <img src="/public/math-is-fun.webp" width="250">
+    <img src="/math-is-fun.webp" width="250">
 </div>
 
 ---
@@ -808,7 +1008,7 @@ graph TB
 
 
 <div style="position: absolute; left: 440px; top: 280px; text-align: center;">
-    <img src="/public/creditcard.png" width="170">
+    <img src="/creditcard.png" width="170">
 </div>
 
 * זהו עקרון של הוכחת אפס מידע - ניתן להוכיח שאני יודע משהו בלי לחשוף את המידע המלא.
