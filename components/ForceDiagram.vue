@@ -26,6 +26,14 @@ function head(x1, y1, x2, y2, size = 12) {
     <!-- ground reference -->
     <line x1="-150" x2="230" y1="0" y2="0" stroke="#ccc" stroke-dasharray="5 4" />
 
+    <!-- side view: the direction of travel is to the right -->
+    <g class="fwd">
+      <line x1="85" x2="205" y1="62" y2="62" stroke="#555" stroke-width="4" stroke-linecap="round" />
+      <polygon :points="head(85, 62, 219, 62, 16)" fill="#555" />
+      <text x="152" y="94" text-anchor="middle" class="dir">קדימה</text>
+      <text x="-160" y="190" class="note">מבט מהצד</text>
+    </g>
+
     <!-- drone body -->
     <g :transform="`rotate(${angle})`">
       <line x1="-80" x2="80" y1="0" y2="0" stroke="#333" stroke-width="6" stroke-linecap="round" />
@@ -76,5 +84,14 @@ function head(x1, y1, x2, y2, size = 12) {
 }
 .small {
   font-size: 18px;
+}
+.dir {
+  font-size: 24px;
+  font-weight: 700;
+  fill: #555;
+}
+.note {
+  font-size: 15px;
+  fill: #888;
 }
 </style>
