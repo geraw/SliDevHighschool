@@ -513,7 +513,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
   style="position: absolute; left: 100px; top: 480px; font-size: 25px;"
 >
 
-נגביר את שני המדחפים המסתובבים בכיוון השעון ונחליש את שני האחרים
+נגביר את שני המדחפים המסתובבים נגד כיוון השעון ונחליש את שני האחרים
 
 </div>
 
