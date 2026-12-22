@@ -187,6 +187,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
     src="https://www.youtube.com/embed/3CR5y8qZf0Y?start=7&rel=0"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
     allowfullscreen>
   </iframe>
 </div>
@@ -442,11 +443,21 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
   
 ---
 
+# נקודה למחשבה: ניסוי
+
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -6px; margin-bottom: 8px;">
+  הזיזו את המחוון. לאיזה גרף יש <b>בדיוק אותה צורה</b> כמו לכוח?
+</div>
+
+<TiltLab />
+
+---
+
 # החוק השני של ניוטון, גרסת הסיבוב
 
-<div class="flex items-start justify-center gap-12" style="direction: rtl; margin-top: 30px;">
+<div class="flex items-start justify-center gap-10" style="direction: rtl; margin-top: 30px;">
 
-  <div class="text-xl leading-relaxed space-y-5" style="width: 520px;">
+  <div class="newton-text text-xl leading-relaxed space-y-5" style="width: 560px;">
 
   הפרש הדחף $\Delta F$ בין שני צדי הרחפן, במרחק $d$ מהמרכז, יוצר <b>מומנט כוח</b>:
 
@@ -457,7 +468,6 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
   <p v-click>והמומנט קובע את <b>התאוצה הזוויתית</b>, לא את הזווית עצמה!</p>
   <p v-click>המשמעות: גם אחרי שהרחפן חזר לזווית אפס, הוא ממשיך להסתובב מכוח האינרציה</p>
-  <p v-click>💡 בדיוק כמו ברכב: דוושת הגז קובעת את התאוצה, לא את המקום</p>
 
   </div>
 
@@ -474,9 +484,14 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 </div>
 
+<div v-click class="text-xl" style="position: absolute; bottom: 40px; left: 6%; width: 88%; direction: rtl; text-align: center;">
+  💡 בדיוק כמו ברכב: דוושת הגז קובעת את התאוצה, לא את המקום
+</div>
+
 <style>
 .analogy table { font-size: 22px; margin-top: 10px; }
-.analogy th, .analogy td { padding: 10px 26px !important; white-space: nowrap; }
+.analogy th, .analogy td { padding: 10px 18px !important; white-space: nowrap; }
+.newton-text p { text-wrap: balance; }
 .analogy tr:last-child td { color: #1e5fd9; font-weight: 700; }
 </style>
 
@@ -869,16 +884,16 @@ clicks: 3
 <div style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(1.9);">
 
   $$
-  u(t) = \underbrace{K_p\, e(t)}_{\text{הווה}}
-       + \underbrace{K_i \int_0^t e\,dt}_{\text{עבר}}
-       + \underbrace{K_d\, \frac{de}{dt}}_{\text{עתיד}}
+  u(t) = \textcolor{#1e5fd9}{\underbrace{K_p\, e(t)}_{\vphantom{Ag}\text{הווה}}}
+       + \textcolor{#2e7d32}{\underbrace{K_i \int_0^t e\,dt}_{\vphantom{Ag}\text{עבר}}}
+       + \textcolor{#8e24aa}{\underbrace{K_d\, \frac{de}{dt}}_{\vphantom{Ag}\text{עתיד}}}
   $$
 </div>
 
 <div class="text-xl leading-relaxed space-y-3" style="position: absolute; bottom: 60px; width: 88%; right: 6%; direction: rtl; text-align: right;">
-  <p v-click><b>P</b> - כמה רחוק אני מהיעד עכשיו?</p>
-  <p v-click><b>I</b> - כמה זמן אני כבר רחוק מהיעד?</p>
-  <p v-click><b>D</b> - לאן אני הולך, ובאיזו מהירות?</p>
+  <p v-click><b style="color:#1e5fd9">P</b> - כמה רחוק אני מהיעד עכשיו?</p>
+  <p v-click><b style="color:#2e7d32">I</b> - כמה זמן אני כבר רחוק מהיעד?</p>
+  <p v-click><b style="color:#8e24aa">D</b> - לאן אני הולך, ובאיזו מהירות?</p>
   <p v-click>🎓 נגזרת ואינטגרל, בדיוק מה שלומדים בכיתה י"ב, רצים בתוך כל רחפן מאות פעמים בשנייה</p>
 </div>
 
