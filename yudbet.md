@@ -705,17 +705,17 @@ clicks: 3
 
 # החיישנים: איך הרחפן יודע מה הזווית שלו?
 
-<div class="flex items-center justify-center gap-10" style="direction: rtl; margin-top: 10px;">
+<div class="flex items-center justify-center gap-10" style="direction: rtl; position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: 92%;">
 
-  <div class="text-lg leading-relaxed space-y-4" style="width: 600px;">
+  <div class="text-xl leading-relaxed space-y-6" style="width: 600px; text-wrap: balance;">
     <p v-click>⚖️ <b>מד תאוצה</b> - מסה זעירה על קפיץ בתוך השבב. לפי חוק הוק, ההתארכות של הקפיץ מגלה את התאוצה. כשהרחפן במנוחה הוא מודד את כוח הכובד, וכך יודע איפה "למטה"</p>
     <p v-click>🌀 <b>ג'ירוסקופ</b> - מסה זעירה שרוטטת כל הזמן. כשהשבב מסתובב, כוח קוריוליס מסיט אותה הצידה, וכך נמדדת מהירות הסיבוב</p>
     <p v-click>🌡️ <b>ברומטר</b> - לחץ האוויר יורד ככל שעולים, וכך נמדד הגובה. <b>GPS</b> מודד את המיקום</p>
     <p v-click>🤝 הג'ירוסקופ מהיר אבל "נסחף" עם הזמן, ומד התאוצה לא נסחף אבל רועש מהרעידות של המנועים. המחשב משלב את שניהם</p>
   </div>
 
-  <div class="text-center" style="width: 260px;">
-    <img src="/apollo-imu.jpg" style="width: 260px; border-radius: 8px;">
+  <div class="text-center" style="width: 290px;">
+    <img src="/apollo-imu.jpg" style="width: 290px; border-radius: 8px;">
     <p class="text-sm opacity-80">יחידת החיישנים של חללית אפולו (שנות ה-60). היום כל זה נכנס לשבב של כמה מילימטרים, שנמצא גם בטלפון שלכם</p>
   </div>
 
