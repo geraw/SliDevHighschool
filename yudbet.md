@@ -752,36 +752,6 @@ clicks: 3
 
 ---
 
-# מעגל משוב סגור
-
-<div style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(2.5);">
-
-```mermaid
-flowchart LR
-    classDef sensor fill:#e1f5fe
-    classDef rotor fill:#ffecb3
-    classDef drone fill:#f8bbd0
-    classDef ctrl fill:#dcedc8
-    classDef dist fill:#eeeeee
-
-  T([זווית רצויה]) --> E((השוואה))
-    E -->|שגיאה| C[בקר PID]:::ctrl
-    C -->|פקודות| M[4 מנועים]:::rotor
-    M -->|מומנטים| P[הרחפן]:::drone
-    W[רוח והפרעות]:::dist -.-> P
-    P -->|זווית בפועל| S[חיישנים]:::sensor
-    S -->|זווית נמדדת| E
-```
-</div>
-
-<div class="text-xl leading-relaxed" style="position: absolute; bottom: 45px; width: 88%; right: 6%; direction: rtl; text-align: right;">
-  <p v-click><b>מעגל פתוח:</b> "תפעיל את המנוע השמאלי חזק יותר למשך חצי שנייה" - ומקווים לטוב</p>
-  <p v-click><b>מעגל סגור:</b> מודדים ← משווים ליעד ← מתקנים ← מודדים שוב... מאות פעמים בשנייה</p>
-  <p v-click>זה בדיוק מה שהופך את הרחפן ל<b>רובוט</b>: הוא מגיב למה שקורה בפועל</p>
-</div>
-
----
-
 # מעגל משוב סגור: בהילוך איטי
 
 <ClosedLoopDemo />
