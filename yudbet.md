@@ -704,10 +704,10 @@ clicks: 3
   $$
   \begin{aligned}
     \overbrace{(v_1 + v_2)}^{\text{אחוריים}} 
-    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \tau_{\text{עלרוד}} \;\; {\color{#888}\small\text{(נטייה קדימה)}} \\[.2cm]
-    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \tau_{\text{גלגול}} \;\; {\color{#888}\small\text{(נטייה ימינה)}} \\[.2cm]
-    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \tau_{\text{סבסוב}} \;\; {\color{#888}\small\text{(סיבוב במקום)}} \\[.2cm]
-    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= F_{\text{עליה}} \;\; {\color{#888}\small\text{(דחף כולל)}}
+    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \tau_{\text{עלרוד}} \\[.2cm]
+    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \tau_{\text{גלגול}} \\[.2cm]
+    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \tau_{\text{סבסוב}} \\[.2cm]
+    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= F_{\text{עליה}}
   \end{aligned}
   $$
 </div>
