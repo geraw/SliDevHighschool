@@ -11,9 +11,9 @@ const props = defineProps({
 })
 
 const info = {
-  pitch: { name: 'עלרוד', motion: 'נטייה קדימה ואחורה', axis: 'ציר ימין-שמאל', dir: [1, 0, 0], swing: 22 },
-  roll: { name: 'גלגול', motion: 'נטייה ימינה ושמאלה', axis: 'ציר קדימה-אחורה', dir: [0, 1, 0], swing: 22 },
-  yaw: { name: 'סבסוב', motion: 'סיבוב במקום', axis: 'הציר האנכי', dir: [0, 0, 1], swing: 35 },
+  pitch: { name: 'עלרוד', en: 'Pitch', motion: 'נטייה קדימה ואחורה', axis: 'ציר ימין-שמאל', dir: [1, 0, 0], swing: 22 },
+  roll: { name: 'גלגול', en: 'Roll', motion: 'נטייה ימינה ושמאלה', axis: 'ציר קדימה-אחורה', dir: [0, 1, 0], swing: 22 },
+  yaw: { name: 'סבסוב', en: 'Yaw', motion: 'סיבוב במקום', axis: 'הציר האנכי', dir: [0, 0, 1], swing: 35 },
 }
 const i = computed(() => info[props.kind])
 
@@ -223,7 +223,7 @@ onUnmounted(() => cancelAnimationFrame(raf))
       <polygon :points="curl.h2" fill="#8e24aa" />
     </svg>
 
-    <div class="name">{{ i.name }}</div>
+    <div class="name">{{ i.name }} <span class="en">{{ i.en }}</span></div>
     <div class="motion">{{ i.motion }}</div>
     <div class="axis">סביב {{ i.axis }}</div>
   </div>
@@ -241,6 +241,13 @@ onUnmounted(() => cancelAnimationFrame(raf))
   font-size: 30px;
   font-weight: 800;
   color: #8e24aa;
+}
+.en {
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.6;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .motion {
   font-size: 19px;
