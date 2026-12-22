@@ -676,6 +676,22 @@ clicks: 3
 
 ---
 
+# שלושה צירי סיבוב
+
+<div class="flex justify-center gap-8" style="direction: rtl; margin-top: -6px;">
+  <RotationAxis kind="pitch" />
+  <RotationAxis v-click kind="roll" />
+  <RotationAxis v-click kind="yaw" />
+</div>
+
+<div v-click class="text-lg" style="position: absolute; bottom: 20px; width: 88%; right: 6%; direction: rtl; text-align: center;">
+
+  סביב כל ציר, הפרש דחף יוצר <b>מומנט</b> $\tau$, והמומנט קובע את התאוצה הזוויתית סביב אותו ציר
+
+</div>
+
+---
+
 # משוואות תנועה
 
 <div style="position: absolute; left: 20%; transform: translate(-50%, -50%); top: 49%;">
@@ -688,17 +704,17 @@ clicks: 3
   $$
   \begin{aligned}
     \overbrace{(v_1 + v_2)}^{\text{אחוריים}} 
-    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \text{נטיה קדימה} \\[.2cm]
-    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \text{נטיה ימינה} \\[.2cm]
-    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \text{סבסוב} \\[.2cm]
-    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= \text{עליה למעלה}
+    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \tau_{\text{עלרוד}} \;\; {\color{#888}\small\text{(נטייה קדימה)}} \\[.2cm]
+    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \tau_{\text{גלגול}} \;\; {\color{#888}\small\text{(נטייה ימינה)}} \\[.2cm]
+    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \tau_{\text{סבסוב}} \;\; {\color{#888}\small\text{(סיבוב במקום)}} \\[.2cm]
+    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= F_{\text{עליה}} \;\; {\color{#888}\small\text{(דחף כולל)}}
   \end{aligned}
   $$
 </div>
 
 <div v-click class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center; text-wrap: balance;">
 
-  רגע, הדחף הוא $k\,\omega^2$ ולא ליניארי! אבל אנחנו מודדים את $v_i$ כשינוי קטן סביב מהירות הריחוף, ובשינוי קטן כל פונקציה נראית כמו קו ישר (זה בדיוק מה שהנגזרת אומרת)
+  רגע, הדחף הוא $k\,\omega^2$ ולא ליניארי! אבל אנחנו מודדים את $v_i$ כשינוי קטן סביב מהירות הריחוף, ובשינוי קטן כל פונקציה נראית כמו קו ישר (זה בדיוק מה שהנגזרת אומרת). את הקבועים, כמו המרחק מהמרכז, הכנסנו לתוך היחידות
 
 </div>
 
@@ -707,17 +723,17 @@ clicks: 3
 # מהפקודות למנועים: הופכים את המערכת
 
 <div class="text-xl" style="direction: rtl; text-align: center; margin-top: 10px;">
-  המחשב יודע מה הוא <b>רוצה</b> (קדימה, ימינה, סבסוב, עליה) - וצריך לדעת כמה לתת לכל מנוע
+  המחשב יודע מה הוא <b>רוצה</b> (עלרוד, גלגול, סבסוב ודחף כולל) - וצריך לדעת כמה לתת לכל מנוע
 </div>
 
 <div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(1.5);">
 
   $$
   \begin{aligned}
-    v_1 &= \tfrac14\big(\text{עליה} + \text{קדימה} - \text{ימינה} + \text{סבסוב}\big) \\[.15cm]
-    v_2 &= \tfrac14\big(\text{עליה} + \text{קדימה} + \text{ימינה} - \text{סבסוב}\big) \\[.15cm]
-    v_3 &= \tfrac14\big(\text{עליה} - \text{קדימה} + \text{ימינה} + \text{סבסוב}\big) \\[.15cm]
-    v_4 &= \tfrac14\big(\text{עליה} - \text{קדימה} - \text{ימינה} - \text{סבסוב}\big)
+    v_1 &= \tfrac14\big(F_{\text{עליה}} + \tau_{\text{עלרוד}} - \tau_{\text{גלגול}} + \tau_{\text{סבסוב}}\big) \\[.15cm]
+    v_2 &= \tfrac14\big(F_{\text{עליה}} + \tau_{\text{עלרוד}} + \tau_{\text{גלגול}} - \tau_{\text{סבסוב}}\big) \\[.15cm]
+    v_3 &= \tfrac14\big(F_{\text{עליה}} - \tau_{\text{עלרוד}} + \tau_{\text{גלגול}} + \tau_{\text{סבסוב}}\big) \\[.15cm]
+    v_4 &= \tfrac14\big(F_{\text{עליה}} - \tau_{\text{עלרוד}} - \tau_{\text{גלגול}} - \tau_{\text{סבסוב}}\big)
   \end{aligned}
   $$
 </div>
@@ -725,7 +741,7 @@ clicks: 3
 <div v-click class="text-lg" style="position: absolute; bottom: 40px; width: 88%; right: 6%; direction: rtl; text-align: center;">
   את מערכת המשוואות פותרים פעם אחת, מראש (למשל באלגוריתם החילוץ של גאוס), ובזמן הטיסה רק מציבים בנוסחה
   <br>
-  <b>השאלה הקשה באמת: מאיפה המחשב יודע כמה "קדימה" או "ימינה" צריך?</b>
+  <b>השאלה הקשה באמת: מאיפה המחשב יודע כמה עלרוד וכמה גלגול צריך?</b>
 </div>
 
 ---
