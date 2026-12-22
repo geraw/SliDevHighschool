@@ -678,25 +678,25 @@ clicks: 3
 
 # משוואות תנועה
 
-<div style="position: absolute; left: 20%; transform: translate(-50%, -50%); top: 50%;">
-  <img src="/variables.svg" width="250">
+<div style="position: absolute; left: 20%; transform: translate(-50%, -50%); top: 49%;">
+  <img src="/variables.svg" width="260">
 </div>
 
 
-<div style="position: absolute; left: 70%; top: 47%; transform: translate(-50%, -50%) scale(1.35);">
+<div style="position: absolute; left: 68%; top: 49%; transform: translate(-50%, -50%) scale(1.2);">
 
   $$
   \begin{aligned}
-    \overbrace{(v_1 + v_2)}^{\text{  אחוריים}} 
-    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \text{נטיה קדימה} \\[.3cm]
-    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \text{נטיה ימינה} \\[.3cm]
-    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \text{סבסוב} \\[.3cm]
+    \overbrace{(v_1 + v_2)}^{\text{אחוריים}} 
+    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \text{נטיה קדימה} \\[.2cm]
+    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \text{נטיה ימינה} \\[.2cm]
+    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \text{סבסוב} \\[.2cm]
     \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= \text{עליה למעלה}
   \end{aligned}
   $$
 </div>
 
-<div v-click class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center;">
+<div v-click class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center; text-wrap: balance;">
 
   רגע, הדחף הוא $k\,\omega^2$ ולא ליניארי! אבל אנחנו מודדים את $v_i$ כשינוי קטן סביב מהירות הריחוף, ובשינוי קטן כל פונקציה נראית כמו קו ישר (זה בדיוק מה שהנגזרת אומרת)
 
