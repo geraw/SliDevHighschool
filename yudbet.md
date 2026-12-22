@@ -184,7 +184,7 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
   <iframe
     width="660"
     height="440"
-    src="https://www.youtube.com/embed/3CR5y8qZf0Y?start=7&rel=0"
+    src="https://www.youtube.com/embed/3CR5y8qZf0Y?start=10&end=37&rel=0"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     referrerpolicy="strict-origin-when-cross-origin"
