@@ -1,94 +1,231 @@
 <script setup>
-// One of the three rotation axes of a drone, drawn so that the axis always
-// points out of the screen (the red ⊙) and the drone rocks around it.
-//   pitch: side view, nose to the right
-//   roll:  rear view
-//   yaw:   top view, nose up
-import { computed } from 'vue'
+// One of the three rotation axes of a drone, drawn in 3D.
+// All three cards use the same camera (behind, to the left and above), so
+// pitch, roll and yaw look different: the drone rocks around a red axis line.
+// Body frame: x = right, y = forward, z = up.
+import { useIsSlideActive } from '@slidev/client'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
   kind: { type: String, default: 'pitch' },
 })
 
 const info = {
-  pitch: { name: 'עלרוד', motion: 'נטייה קדימה ואחורה', axis: 'ציר ימין-שמאל', view: 'מבט מהצד', swing: 18 },
-  roll: { name: 'גלגול', motion: 'נטייה ימינה ושמאלה', axis: 'ציר קדימה-אחורה', view: 'מבט מאחור', swing: 18 },
-  yaw: { name: 'סבסוב', motion: 'סיבוב במקום', axis: 'הציר האנכי', view: 'מבט מלמעלה', swing: 30 },
+  pitch: { name: 'עלרוד', motion: 'נטייה קדימה ואחורה', axis: 'ציר ימין-שמאל', dir: [1, 0, 0], swing: 22 },
+  roll: { name: 'גלגול', motion: 'נטייה ימינה ושמאלה', axis: 'ציר קדימה-אחורה', dir: [0, 1, 0], swing: 22 },
+  yaw: { name: 'סבסוב', motion: 'סיבוב במקום', axis: 'הציר האנכי', dir: [0, 0, 1], swing: 35 },
 }
 const i = computed(() => info[props.kind])
-const values = computed(() => {
-  const a = i.value.swing
-  return `0;${a};0;${-a};0`
+
+// ---- 3D helpers ----
+const AZ = (-110 * Math.PI) / 180 // camera in front-right: forward points right, slightly toward us
+const EL = (30 * Math.PI) / 180 // camera elevation
+const cAz = Math.cos(AZ)
+const sAz = Math.sin(AZ)
+const cEl = Math.cos(EL)
+const sEl = Math.sin(EL)
+
+// world point -> [screenX, screenY, depth]; bigger depth = farther away
+function project([x, y, z]) {
+  const x1 = x * cAz - y * sAz
+  const y1 = x * sAz + y * cAz
+  const up = z * cEl + y1 * sEl
+  const depth = y1 * cEl - z * sEl
+  return [x1, -up, depth]
+}
+
+// rotation of the drone around its own axis by angle a (radians)
+function rotator(kind, a) {
+  const c = Math.cos(a)
+  const s = Math.sin(a)
+  if (kind === 'pitch') // around x: positive = nose down
+    return ([x, y, z]) => [x, y * c + z * s, -y * s + z * c]
+  if (kind === 'roll') // around y: positive = right side down
+    return ([x, y, z]) => [x * c - z * s, y, x * s + z * c]
+  return ([x, y, z]) => [x * c - y * s, x * s + y * c, z] // around z
+}
+
+const f1 = v => v.toFixed(1)
+const pts = list => list.map(p => `${f1(p[0])},${f1(p[1])}`).join(' ')
+const avgDepth = list => list.reduce((t, p) => t + p[2], 0) / list.length
+
+// ---- the drone model, in body coordinates ----
+const ARM = 58
+const ROTOR_R = 25
+const motors = [
+  { x: ARM, y: ARM, front: true },
+  { x: -ARM, y: ARM, front: true },
+  { x: -ARM, y: -ARM, front: false },
+  { x: ARM, y: -ARM, front: false },
+]
+const BOX = { x: 15, y: 24, z: 7 }
+const boxFaces = (() => {
+  const v = (sx, sy, sz) => [sx * BOX.x, sy * BOX.y, sz * BOX.z]
+  return [
+    { p: [v(-1, -1, 1), v(1, -1, 1), v(1, 1, 1), v(-1, 1, 1)], fill: '#f8bbd0' }, // top
+    { p: [v(-1, -1, -1), v(-1, 1, -1), v(1, 1, -1), v(1, -1, -1)], fill: '#c48b9f' }, // bottom
+    { p: [v(-1, 1, -1), v(-1, 1, 1), v(1, 1, 1), v(1, 1, -1)], fill: '#e1a3b8' }, // front
+    { p: [v(-1, -1, -1), v(1, -1, -1), v(1, -1, 1), v(-1, -1, 1)], fill: '#d796ab' }, // back
+    { p: [v(1, -1, -1), v(1, 1, -1), v(1, 1, 1), v(1, -1, 1)], fill: '#dc9db1' }, // right
+    { p: [v(-1, -1, -1), v(-1, -1, 1), v(-1, 1, 1), v(-1, 1, -1)], fill: '#dc9db1' }, // left
+  ]
+})()
+const circle = (cx, cy, cz, r, n = 28) =>
+  Array.from({ length: n }, (_, k) => {
+    const t = (k / n) * 2 * Math.PI
+    return [cx + r * Math.cos(t), cy + r * Math.sin(t), cz]
+  })
+
+// ---- static scene parts ----
+const GROUND_Z = -62
+const shadow = pts(circle(0, 0, GROUND_Z, 82, 40).map(project))
+const fwdTail = project([0, 66, GROUND_Z])
+const fwdTip = project([0, 122, GROUND_Z])
+const fwdHead = (() => {
+  const l = project([-9, 108, GROUND_Z])
+  const r = project([9, 108, GROUND_Z])
+  return pts([fwdTip, l, r])
+})()
+const fwdLabel = project([0, 94, GROUND_Z])
+
+// ---- per-frame drawing ----
+const shapes = ref([])
+
+function frame(angle) {
+  const R = rotator(props.kind, angle)
+  const P = p => project(R(p))
+  const out = []
+
+  // arms
+  for (const m of motors) {
+    const a = P([0, 0, 0])
+    const b = P([m.x, m.y, 0])
+    out.push({ t: 'line', d: [a, b], depth: (a[2] + b[2]) / 2 + 0.5, stroke: '#333', w: 6 })
+  }
+  // motors and rotor disks
+  for (const m of motors) {
+    const base = P([m.x, m.y, 0])
+    const top = P([m.x, m.y, 9])
+    out.push({ t: 'line', d: [base, top], depth: (base[2] + top[2]) / 2, stroke: '#795548', w: 8 })
+    const disk = circle(m.x, m.y, 10, ROTOR_R).map(P)
+    out.push({
+      t: 'poly',
+      d: disk,
+      depth: avgDepth(disk) - 1,
+      fill: m.front ? '#ef5350' : '#90a4ae',
+      stroke: m.front ? '#c62828' : '#607d8b',
+      opacity: 0.55,
+    })
+  }
+  // body
+  for (const f of boxFaces) {
+    const q = f.p.map(P)
+    out.push({ t: 'poly', d: q, depth: avgDepth(q), fill: f.fill, stroke: '#333', opacity: 1 })
+  }
+  // nose camera
+  const cam = P([0, BOX.y + 3, 0])
+  out.push({ t: 'dot', d: [cam], depth: cam[2] - 2, r: 5, fill: '#37474f' })
+
+  // the rotation axis: fixed in space, split in pieces so it sorts with the drone
+  const [ax, ay, az] = i.value.dir
+  const L = 115
+  const N = 14
+  for (let k = 0; k < N; k++) {
+    const s0 = -L + (2 * L * k) / N
+    const s1 = -L + (2 * L * (k + 1)) / N
+    const a = project([ax * s0, ay * s0, az * s0])
+    const b = project([ax * s1, ay * s1, az * s1])
+    out.push({ t: 'line', d: [a, b], depth: (a[2] + b[2]) / 2 - 3, stroke: '#c62828', w: 3.5, dash: true })
+  }
+
+  out.sort((p, q) => q.depth - p.depth)
+  shapes.value = out
+}
+
+// curl arrow around the tip of the axis (static)
+const curl = computed(() => {
+  const [ax, ay, az] = i.value.dir
+  // two unit vectors perpendicular to the axis
+  const u = az ? [1, 0, 0] : [0, 0, 1]
+  const w = [ay * u[2] - az * u[1], az * u[0] - ax * u[2], ax * u[1] - ay * u[0]]
+  const C = 100
+  const r = 20
+  const ring = []
+  for (let k = 0; k <= 30; k++) {
+    const t = -0.25 * Math.PI + (k / 30) * 1.5 * Math.PI
+    ring.push(project([
+      ax * C + r * (u[0] * Math.cos(t) + w[0] * Math.sin(t)),
+      ay * C + r * (u[1] * Math.cos(t) + w[1] * Math.sin(t)),
+      az * C + r * (u[2] * Math.cos(t) + w[2] * Math.sin(t)),
+    ]))
+  }
+  const d = `M${ring.map(p => `${f1(p[0])},${f1(p[1])}`).join(' L')}`
+  const head = (a, b) => {
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0])
+    const s = 9
+    const p = da => [b[0] - s * Math.cos(ang + da), b[1] - s * Math.sin(ang + da)]
+    return pts([b, p(0.5), p(-0.5)])
+  }
+  const tip = project([ax * (C + 14), ay * (C + 14), az * (C + 14)])
+  const tipHead = (() => {
+    const base = project([ax * (C + 2), ay * (C + 2), az * (C + 2)])
+    return head(base, tip)
+  })()
+  return { d, h1: head(ring[1], ring[0]), h2: head(ring[ring.length - 2], ring[ring.length - 1]), tipHead }
 })
 
-// arc with arrowheads at both ends, around the axis
-const R = 112
-const arc = (from, to) => {
-  const p = d => [R * Math.sin((d * Math.PI) / 180), -R * Math.cos((d * Math.PI) / 180)]
-  const [x1, y1] = p(from)
-  const [x2, y2] = p(to)
-  return `M${x1.toFixed(1)},${y1.toFixed(1)} A${R},${R} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)}`
+// ---- animation ----
+const isActive = useIsSlideActive()
+let raf = 0
+let t0 = 0
+function loop(now) {
+  raf = requestAnimationFrame(loop)
+  if (!isActive.value)
+    return
+  const t = (now - t0) / 1000
+  frame(((i.value.swing * Math.PI) / 180) * Math.sin((2 * Math.PI * t) / 4))
 }
+onMounted(() => {
+  frame(0)
+  t0 = performance.now()
+  raf = requestAnimationFrame(loop)
+})
+onUnmounted(() => cancelAnimationFrame(raf))
 </script>
 
 <template>
   <div class="axis-card">
-    <svg width="250" height="250" viewBox="-125 -130 250 250">
-      <defs>
-        <marker :id="`ah-${kind}`" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#8e24aa" />
-        </marker>
-      </defs>
+    <svg width="290" height="270" viewBox="-122 -118 244 228">
+      <!-- ground: shadow disk and a "forward" arrow -->
+      <polygon :points="shadow" fill="#eceff1" stroke="#cfd8dc" />
+      <line :x1="fwdTail[0]" :y1="fwdTail[1]" :x2="fwdTip[0]" :y2="fwdTip[1]" stroke="#888" stroke-width="3" />
+      <polygon :points="fwdHead" fill="#888" />
+      <text :x="fwdLabel[0]" :y="fwdLabel[1] + 22" text-anchor="middle" class="fwd">קדימה</text>
 
-      <!-- static references -->
-      <line v-if="kind !== 'yaw'" x1="-120" x2="120" y1="0" y2="0" stroke="#ccc" stroke-dasharray="5 4" />
-      <g v-if="kind === 'pitch'" class="ref">
-        <line x1="40" x2="100" y1="95" y2="95" stroke="#777" stroke-width="3" />
-        <polygon points="108,95 98,89 98,101" fill="#777" />
-        <text x="70" y="115" text-anchor="middle">קדימה</text>
-      </g>
-      <g v-if="kind === 'roll'" class="ref">
-        <text x="-105" y="105" text-anchor="middle">שמאל</text>
-        <text x="105" y="105" text-anchor="middle">ימין</text>
-      </g>
-      <g v-if="kind === 'yaw'" class="ref">
-        <line x1="-108" x2="-108" y1="-60" y2="-110" stroke="#777" stroke-width="3" />
-        <polygon points="-108,-120 -114,-108 -102,-108" fill="#777" />
-        <text x="-108" y="-40" text-anchor="middle">קדימה</text>
-      </g>
+      <template v-for="(s, k) in shapes" :key="k">
+        <line
+          v-if="s.t === 'line'"
+          :x1="s.d[0][0]" :y1="s.d[0][1]" :x2="s.d[1][0]" :y2="s.d[1][1]"
+          :stroke="s.stroke" :stroke-width="s.w" stroke-linecap="round"
+        />
+        <polygon
+          v-else-if="s.t === 'poly'"
+          :points="pts(s.d)" :fill="s.fill" :stroke="s.stroke" stroke-width="1" :fill-opacity="s.opacity"
+          stroke-linejoin="round"
+        />
+        <circle v-else :cx="s.d[0][0]" :cy="s.d[0][1]" :r="s.r" :fill="s.fill" />
+      </template>
 
-      <!-- the drone, rocking around the axis -->
-      <g>
-        <animateTransform attributeName="transform" type="rotate" :values="values" dur="4s" repeatCount="indefinite" />
-        <template v-if="kind !== 'yaw'">
-          <line x1="-80" x2="80" y1="0" y2="0" stroke="#333" stroke-width="6" stroke-linecap="round" />
-          <rect x="-24" y="-12" width="48" height="24" rx="7" fill="#f8bbd0" stroke="#333" stroke-width="2" />
-          <!-- a camera on the nose, so front and back are told apart in the side view -->
-          <circle v-if="kind === 'pitch'" cx="26" cy="6" r="6" fill="#455a64" />
-          <g v-for="side in [-1, 1]" :key="side">
-            <rect :x="side * 80 - 6" y="-14" width="12" height="12" rx="2" fill="#ffecb3" stroke="#333" stroke-width="1.5" />
-            <ellipse :cx="side * 80" cy="-17" rx="28" ry="4" fill="#90a4ae" opacity="0.8" />
-          </g>
-        </template>
-        <template v-else>
-          <line x1="-62" y1="-62" x2="62" y2="62" stroke="#333" stroke-width="6" stroke-linecap="round" />
-          <line x1="62" y1="-62" x2="-62" y2="62" stroke="#333" stroke-width="6" stroke-linecap="round" />
-          <circle v-for="(c, k) in [[-62, -62], [62, -62], [62, 62], [-62, 62]]" :key="k" :cx="c[0]" :cy="c[1]" r="26" fill="#90a4ae" opacity="0.55" stroke="#607d8b" />
-          <rect x="-18" y="-26" width="36" height="52" rx="8" fill="#f8bbd0" stroke="#333" stroke-width="2" />
-          <polygon points="0,-22 -8,-10 8,-10" fill="#455a64" />
-        </template>
-      </g>
-
-      <!-- rotation arrow and the axis, pointing out of the screen -->
-      <path :d="arc(-38, 38)" fill="none" stroke="#8e24aa" stroke-width="3.5" :marker-start="`url(#ah-${kind})`" :marker-end="`url(#ah-${kind})`" />
-      <circle cx="0" cy="0" r="9" fill="white" stroke="#c62828" stroke-width="2.5" />
-      <circle cx="0" cy="0" r="3.2" fill="#c62828" />
+      <!-- axis tip and curl arrow -->
+      <polygon :points="curl.tipHead" fill="#c62828" />
+      <path :d="curl.d" fill="none" stroke="#8e24aa" stroke-width="3" />
+      <polygon :points="curl.h1" fill="#8e24aa" />
+      <polygon :points="curl.h2" fill="#8e24aa" />
     </svg>
 
     <div class="name">{{ i.name }}</div>
     <div class="motion">{{ i.motion }}</div>
-    <div class="axis"><span class="dot">⊙</span> סביב {{ i.axis }}</div>
-    <div class="view">{{ i.view }}</div>
+    <div class="axis">סביב {{ i.axis }}</div>
   </div>
 </template>
 
@@ -104,7 +241,6 @@ const arc = (from, to) => {
   font-size: 30px;
   font-weight: 800;
   color: #8e24aa;
-  margin-top: 2px;
 }
 .motion {
   font-size: 19px;
@@ -113,16 +249,8 @@ const arc = (from, to) => {
   font-size: 16px;
   color: #c62828;
 }
-.dot {
-  font-size: 18px;
-}
-.view {
-  font-size: 13px;
-  color: #888;
-  margin-top: 2px;
-}
-.ref text {
-  font-size: 15px;
+.fwd {
+  font-size: 14px;
   fill: #777;
 }
 </style>
