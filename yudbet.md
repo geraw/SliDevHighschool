@@ -704,10 +704,10 @@ clicks: 3
   $$
   \begin{aligned}
     \overbrace{(v_1 + v_2)}^{\text{אחוריים}} 
-    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \tau_{\text{עלרוד}} \\[.2cm]
-    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \tau_{\text{גלגול}} \\[.2cm]
-    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \tau_{\text{סבסוב}} \\[.2cm]
-    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= F_{\text{עליה}}
+    - \overbrace{(v_3 + v_4)}^{\text{קדמיים}} &= \text{מומנט עלרוד} \\[.2cm]
+    \overbrace{(v_2 + v_3)}^{\text{שמאליים}} - \overbrace{(v_1 + v_4)}^{\text{ימניים}} &= \text{מומנט גלגול} \\[.2cm]
+    \overbrace{(v_1 + v_3)}^{\text{עם השעון}} - \overbrace{(v_2 + v_4)}^{\text{נגד השעון}} &= \text{מומנט סבסוב} \\[.2cm]
+    \phantom{(}v_1 + v_2\phantom{)} + \phantom{(}v_3 + v_4\phantom{)} &= \text{דחף כולל}
   \end{aligned}
   $$
 </div>
@@ -723,10 +723,10 @@ clicks: 3
 # מהפקודות למנועים: הופכים את המערכת
 
 <div class="text-xl" style="direction: rtl; text-align: center; margin-top: 10px;">
-  המחשב יודע מה הוא <b>רוצה</b> (עלרוד, גלגול, סבסוב ודחף כולל) - וצריך לדעת כמה לתת לכל מנוע
+  המחשב יודע מה הוא <b>רוצה</b> (מומנט עלרוד, גלגול וסבסוב, ודחף כולל) - וצריך לדעת כמה לתת לכל מנוע
 </div>
 
-<div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) scale(1.5);">
+<div style="position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(1.4);">
 
   $$
   \begin{aligned}
@@ -736,6 +736,12 @@ clicks: 3
     v_4 &= \tfrac14\big(F_{\text{עליה}} - \tau_{\text{עלרוד}} - \tau_{\text{גלגול}} - \tau_{\text{סבסוב}}\big)
   \end{aligned}
   $$
+</div>
+
+<div class="text-base opacity-70" style="position: absolute; top: 68%; width: 100%; left: 0; direction: rtl; text-align: center;">
+
+  $F_{\text{עליה}}$ = דחף כולל &nbsp;·&nbsp; $\tau_{\text{עלרוד}}$ = מומנט עלרוד &nbsp;·&nbsp; $\tau_{\text{גלגול}}$ = מומנט גלגול &nbsp;·&nbsp; $\tau_{\text{סבסוב}}$ = מומנט סבסוב
+
 </div>
 
 <div v-click class="text-lg" style="position: absolute; bottom: 40px; width: 88%; right: 6%; direction: rtl; text-align: center;">
