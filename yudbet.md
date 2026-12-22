@@ -407,96 +407,6 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 ---
 
-# נקודה למחשבה
-
-<div class="flex flex-col items-center justify-center" style="direction: rtl;">
-  <div v-click>
-    <h2>הפרש המהירויות בין המנועים יוצר כוח</h2>
-  </div>
-
-  <div v-click class="my-8">
-    <img src="/nadneda.svg" style="width: 350px;">
-  </div>
-
-  <div>
-    <h2 v-click>האם הכוח פרופורציונאלי ל:</h2>
-    <ul class="list-none">
-      <p v-click>🤔 זווית?</p>
-      <p v-click>🤔 מהירות שבה הזווית משתנה?</p>
-      <div v-click>
-        <span v-mark="{ at: 8, color: 'red', type: 'circle' }">
-          🤔 תאוצה (קצב שינוי המהירות) של הזווית?
-        </span>
-      </div>
-    </ul>
-  </div>
-
-
-
-</div>
-
-<div v-click style="position: absolute; left: 85%; top: 60%; transform: translate(-50%, -50%); text-align: center;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" 
-          style="width: 200px;">
-    <h2>סר אייזק ניוטון</h2>
-</div>
-  
----
-
-# נקודה למחשבה: ניסוי
-
-<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -6px; margin-bottom: 8px;">
-  הזיזו את המחוון. לאיזה גרף יש <b>בדיוק אותה צורה</b> כמו לכוח?
-</div>
-
-<TiltLab />
-
----
-
-# החוק השני של ניוטון, גרסת הסיבוב
-
-<div class="flex items-start justify-center gap-10" style="direction: rtl; margin-top: 30px;">
-
-  <div class="newton-text text-xl leading-relaxed space-y-5" style="width: 560px;">
-
-  הפרש הדחף $\Delta F$ בין שני צדי הרחפן, במרחק $d$ מהמרכז, יוצר <b>מומנט כוח</b>:
-
-
-  $$
-  \tau = \Delta F \cdot d
-  $$
-
-  <p v-click>והמומנט קובע את <b>התאוצה הזוויתית</b>, לא את הזווית עצמה!</p>
-  <p v-click>המשמעות: גם כשהפרש הכוחות חוזר לאפס, הרחפן ממשיך להסתובב מכוח האינרציה</p>
-
-  </div>
-
-  <div class="analogy">
-
-  | תנועה בקו ישר | תנועה סיבובית |
-  | :---: | :---: |
-  | מקום $x$ | זווית $\theta$ |
-  | כוח $F$ | מומנט $\tau$ |
-  | מסה $m$ | מומנט התמד $I$ |
-  | $F = m\,a$ | $\tau = I\,\alpha$ |
-
-  </div>
-
-</div>
-
-<div v-click class="text-xl" style="position: absolute; bottom: 40px; left: 6%; width: 88%; direction: rtl; text-align: center;">
-  💡 בדיוק כמו ברכב: דוושת הגז קובעת את התאוצה, לא את המקום
-</div>
-
-<style>
-.analogy table { font-size: 22px; margin-top: 10px; }
-.analogy th, .analogy td { padding: 10px 18px !important; white-space: nowrap; }
-.newton-text p { text-wrap: balance; }
-.analogy tr:last-child td { color: #1e5fd9; font-weight: 700; }
-</style>
-
----
-
 # מה יקרה אם כל המדחפים יפעלו באותו הכיוון?
 
 <div v-click>
@@ -602,6 +512,96 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 נגביר את שני המדחפים המסתובבים בכיוון השעון ונחליש את שני האחרים
 
 </div>
+
+---
+
+# נקודה למחשבה
+
+<div class="flex flex-col items-center justify-center" style="direction: rtl;">
+  <div v-click>
+    <h2>הפרש המהירויות בין המנועים יוצר כוח</h2>
+  </div>
+
+  <div v-click class="my-8">
+    <img src="/nadneda.svg" style="width: 350px;">
+  </div>
+
+  <div>
+    <h2 v-click>האם הכוח פרופורציונאלי ל:</h2>
+    <ul class="list-none">
+      <p v-click>🤔 זווית?</p>
+      <p v-click>🤔 מהירות שבה הזווית משתנה?</p>
+      <div v-click>
+        <span v-mark="{ at: 8, color: 'red', type: 'circle' }">
+          🤔 תאוצה (קצב שינוי המהירות) של הזווית?
+        </span>
+      </div>
+    </ul>
+  </div>
+
+
+
+</div>
+
+<div v-click style="position: absolute; left: 85%; top: 60%; transform: translate(-50%, -50%); text-align: center;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" 
+          style="width: 200px;">
+    <h2>סר אייזק ניוטון</h2>
+</div>
+  
+---
+
+# נקודה למחשבה: ניסוי
+
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -6px; margin-bottom: 8px;">
+  הזיזו את המחוון. לאיזה גרף יש <b>בדיוק אותה צורה</b> כמו לכוח?
+</div>
+
+<TiltLab />
+
+---
+
+# החוק השני של ניוטון, גרסת הסיבוב
+
+<div class="flex items-start justify-center gap-10" style="direction: rtl; margin-top: 30px;">
+
+  <div class="newton-text text-xl leading-relaxed space-y-5" style="width: 560px;">
+
+  הפרש הדחף $\Delta F$ בין שני צדי הרחפן, במרחק $d$ מהמרכז, יוצר <b>מומנט כוח</b>:
+
+
+  $$
+  \tau = \Delta F \cdot d
+  $$
+
+  <p v-click>והמומנט קובע את <b>התאוצה הזוויתית</b>, לא את הזווית עצמה!</p>
+  <p v-click>המשמעות: גם כשהפרש הכוחות חוזר לאפס, הרחפן ממשיך להסתובב מכוח האינרציה</p>
+
+  </div>
+
+  <div class="analogy">
+
+  | תנועה בקו ישר | תנועה סיבובית |
+  | :---: | :---: |
+  | מקום $x$ | זווית $\theta$ |
+  | כוח $F$ | מומנט $\tau$ |
+  | מסה $m$ | מומנט התמד $I$ |
+  | $F = m\,a$ | $\tau = I\,\alpha$ |
+
+  </div>
+
+</div>
+
+<div v-click class="text-xl" style="position: absolute; bottom: 40px; left: 6%; width: 88%; direction: rtl; text-align: center;">
+  💡 בדיוק כמו ברכב: דוושת הגז קובעת את התאוצה, לא את המקום
+</div>
+
+<style>
+.analogy table { font-size: 22px; margin-top: 10px; }
+.analogy th, .analogy td { padding: 10px 18px !important; white-space: nowrap; }
+.newton-text p { text-wrap: balance; }
+.analogy tr:last-child td { color: #1e5fd9; font-weight: 700; }
+</style>
 
 ---
 clicks: 3
