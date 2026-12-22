@@ -456,23 +456,20 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 
 # איך נסובב את הרחפן סביב צירו?
 
-<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 50px;">
-  <img src="/rotation-target.svg" width="700">
+<div style="position: absolute; left: 50px; top: 140px;">
+  <img src="/rotation-target.svg" width="290">
 </div>
 
----
-
-#  איך נסובב את הרחפן סביב צירו?
-
-<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 130px;">
+<div style="position: absolute; left: 430px; top: 130px;">
   <img src="/rotation-dirs.svg" width="400">
 </div>
 
+<div v-click>
 
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 520px; top: 160px; font-size: 38px;"
+  style="position: absolute; left: 660px; top: 160px; font-size: 38px;"
 >
   👇
 </div>
@@ -480,7 +477,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 660px; top: 390px; font-size: 38px;"
+  style="position: absolute; left: 800px; top: 390px; font-size: 38px;"
 >
   👆
 </div>
@@ -488,7 +485,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 295px; top: 400px; font-size: 38px;"
+  style="position: absolute; left: 435px; top: 400px; font-size: 38px;"
 >
 👇
 </div>
@@ -496,7 +493,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 395px; top: 180px; font-size: 38px;"
+  style="position: absolute; left: 535px; top: 180px; font-size: 38px;"
 >
 👆
 </div>
@@ -504,10 +501,12 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 100px; top: 480px; font-size: 25px;"
+  style="position: absolute; bottom: 24px; left: 0; width: 100%; text-align: center; font-size: 25px;"
 >
 
 נגביר את שני המדחפים המסתובבים בכיוון השעון ונחליש את שני האחרים
+
+</div>
 
 </div>
 
@@ -515,44 +514,8 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
 
 # נקודה למחשבה
 
-<div class="flex flex-col items-center justify-center" style="direction: rtl;">
-  <div v-click>
-    <h2>הפרש המהירויות בין המנועים יוצר כוח</h2>
-  </div>
-
-  <div v-click class="my-8">
-    <img src="/nadneda.svg" style="width: 350px;">
-  </div>
-
-  <div>
-    <h2 v-click>האם הכוח פרופורציונאלי ל:</h2>
-    <ul class="list-none">
-      <p v-click>🤔 זווית?</p>
-      <p v-click>🤔 מהירות שבה הזווית משתנה?</p>
-      <div v-click>
-        <span v-mark="{ at: 8, color: 'red', type: 'circle' }">
-          🤔 תאוצה (קצב שינוי המהירות) של הזווית?
-        </span>
-      </div>
-    </ul>
-  </div>
-
-
-
-</div>
-
-<div v-click style="position: absolute; left: 85%; top: 60%; transform: translate(-50%, -50%); text-align: center;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/GodfreyKneller-IsaacNewton-1689.jpg" 
-          style="width: 200px;">
-    <h2>סר אייזק ניוטון</h2>
-</div>
-  
----
-
-# נקודה למחשבה: ניסוי
-
-<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -6px; margin-bottom: 8px;">
-  הזיזו את המחוון. לאיזה גרף יש <b>בדיוק אותה צורה</b> כמו לכוח?
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -10px; margin-bottom: 6px;">
+  הפרש הדחף בין המנועים יוצר כוח. האם הכוח פרופורציונלי ל<b>זווית</b>, ל<b>מהירות הזוויתית</b> או ל<b>תאוצה הזוויתית</b>?
 </div>
 
 <TiltLab />
@@ -650,30 +613,6 @@ clicks: 3
   ננצל את דרגות החופש שלנו כדי לשלוט בכל כיוון בנפרד
 </div>
 
---- 
-
-# מגדירים משתנים
-
-<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 110px;">
-  <img src="/variables.svg" width="400">
-</div>
-
-
-<div v-motion v-click
-  :initial="{ y: 550, opacity: 0 }"
-  :enter="{ y: 390, opacity: 1 }"
-  style="font-size: 15px; text-align: center;"
->
-
-  נסמן את מהירויות המנועים ב- 
-  $v_1, v_2, v_3$ 
-  ו-
-  $v_4$.
-  <br/>
-  האפס יהיה המהירות שתשאיר את הרחפן במקום. מספר  שלילי משמעותו האטה וחיובי האצה.
-
-</div>
-
 ---
 
 # שלושה צירי סיבוב
@@ -694,8 +633,14 @@ clicks: 3
 
 # משוואות תנועה
 
-<div style="position: absolute; left: 20%; transform: translate(-50%, -50%); top: 49%;">
-  <img src="/variables.svg" width="260">
+<div style="position: absolute; left: 20%; transform: translate(-50%, -50%); top: 45%;">
+  <img src="/variables.svg" width="250">
+</div>
+
+<div class="text-sm" style="position: absolute; left: 20%; top: 69%; transform: translateX(-50%); width: 300px; direction: rtl; text-align: center;">
+
+  $v_1, \dots, v_4$ הן מהירויות המנועים. אפס הוא מהירות הריחוף, חיובי מהר יותר ושלילי לאט יותר
+
 </div>
 
 
@@ -778,120 +723,45 @@ clicks: 3
 
 ---
 
-# בקר P: תיקון פרופורציונלי
+# בקר PID: שלוש שאלות
 
-<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
-
-  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
-
-  הרעיון הפשוט ביותר: ככל שהשגיאה גדולה יותר, כך מתקנים חזק יותר
-
-
-  $$
-  \tau = -K_p\,\theta
-  $$
-
-  <div v-click>
-
-  זה בדיוק <b>חוק הוק</b> של קפיץ: $F = -kx$
-
-  </div>
-  <div v-click>
-
-  ולכן $I\,\ddot\theta = -K_p\,\theta$ היא משוואה של <b>תנודה הרמונית</b>, עם תדירות זוויתית $\omega = \sqrt{K_p / I}$
-
-  </div>
-
-  <p v-click style="color:#c62828;">הרחפן מתנדנד לנצח! 😵‍💫</p>
-
-  </div>
-
-  <ResponsePlot preset="p" />
-
+<div class="text-xl" style="direction: rtl; text-align: center; margin-top: -6px;">
+  בכל סיבוב של המעגל, הבקר שואל שלוש שאלות ומחבר את התשובות לתיקון אחד
 </div>
 
----
-clicks: 3
----
-
-# בקר D: בולם זעזועים
-
-<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
-
-  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
-
-  מוסיפים תיקון שתלוי ב<b>מהירות</b> הסיבוב, כמו חיכוך או בולם זעזועים במכונית:
-
-
-  $$
-  \tau = -K_p\,\theta - K_d\,\dot\theta
-  $$
-
-  <p v-click="1">ריסון חלש ← עדיין מתנדנד, אבל דועך</p>
-  <p v-click="2">ריסון קריטי ← חוזר הכי מהר, בלי לעבור את היעד</p>
-  <p v-click="3">ריסון יתר ← איטי, "כמו לזוז בתוך דבש"</p>
-
+<div class="pid-cards" style="direction: rtl;">
+  <div v-click class="card" style="--c: #1e5fd9;">
+    <div class="letter">P</div>
+    <div class="q">כמה רחוק אני מהיעד?</div>
+    <div class="a">ככל שרחוק יותר, מתקנים חזק יותר</div>
+    <div class="note">🪀 כמו קפיץ. לבד הוא מתנדנד בלי סוף</div>
   </div>
-
-  <ResponsePlot preset="d" :show="$clicks" />
-
+  <div v-click class="card" style="--c: #8e24aa;">
+    <div class="letter">D</div>
+    <div class="q">כמה מהר אני מתקרב?</div>
+    <div class="a">אם מהר מדי, בולמים מראש</div>
+    <div class="note">🚗 כמו בולם זעזועים במכונית</div>
+  </div>
+  <div v-click class="card" style="--c: #2e7d32;">
+    <div class="letter">I</div>
+    <div class="q">כמה זמן אני כבר לא ביעד?</div>
+    <div class="a">שגיאה קטנה שלא נעלמת מצטברת, והתיקון הולך וגדל</div>
+    <div class="note">🌬️ כך מנצחים רוח קבועה</div>
+  </div>
 </div>
 
----
-clicks: 3
----
-
-# בקר I: הזיכרון
-
-<div class="flex items-center justify-center gap-8" style="direction: rtl; margin-top: 20px;">
-
-  <div class="text-xl leading-relaxed space-y-5" style="width: 380px;">
-
-  נניח שנושבת <b>רוח קבועה</b>, או שהסוללה מותקנת קצת עקום
-
-  <div v-click="1">
-
-  בקר PD מגיע לשיווי משקל שבו "הקפיץ" מאזן את הרוח, ונשארת שגיאה קבועה: $\theta = \tau_{\text{רוח}}/K_p$
-
-  </div>
-  <div v-click="2">
-
-  הפתרון: <b>לצבור</b> את השגיאה לאורך זמן, כלומר אינטגרל!
-
-
-  $$
-  \tau = -K_p\,\theta - K_d\,\dot\theta - K_i\!\int \theta\, dt
-  $$
-
-  </div>
-
-  <p v-click="3">כל עוד יש שגיאה, האינטגרל ממשיך לגדול, עד שהוא מבטל את הרוח לגמרי</p>
-
-  </div>
-
-  <ResponsePlot preset="i" :show="$clicks >= 2 ? 2 : 1" />
-
+<div v-click class="text-lg" style="position: absolute; bottom: 34px; width: 88%; right: 6%; direction: rtl; text-align: center;">
+  מאחורי שלוש השאלות עומדים רעיונות מהחשבון הדיפרנציאלי, והם רצים בכל רחפן מאות פעמים בשנייה
 </div>
 
----
-
-# בקר PID: עבר, הווה ועתיד
-
-<div style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%) scale(1.9);">
-
-  $$
-  u(t) = \textcolor{#1e5fd9}{\underbrace{K_p\, e(t)}_{\vphantom{Ag}\text{הווה}}}
-       + \textcolor{#2e7d32}{\underbrace{K_i \int_0^t e\,dt}_{\vphantom{Ag}\text{עבר}}}
-       + \textcolor{#8e24aa}{\underbrace{K_d\, \frac{de}{dt}}_{\vphantom{Ag}\text{עתיד}}}
-  $$
-</div>
-
-<div class="text-xl leading-relaxed space-y-3" style="position: absolute; bottom: 60px; width: 88%; right: 6%; direction: rtl; text-align: right;">
-  <p v-click><b style="color:#1e5fd9">P</b> - כמה רחוק אני מהיעד עכשיו?</p>
-  <p v-click><b style="color:#2e7d32">I</b> - כמה זמן אני כבר רחוק מהיעד?</p>
-  <p v-click><b style="color:#8e24aa">D</b> - לאן אני הולך, ובאיזו מהירות?</p>
-  <p v-click>🎓 נגזרת ואינטגרל, בדיוק מה שלמדתם בבית הספר, רצים בתוך כל רחפן מאות פעמים בשנייה</p>
-</div>
+<style>
+.pid-cards { display: flex; justify-content: center; gap: 20px; margin-top: 34px; }
+.pid-cards .card { width: 280px; text-wrap: balance; border: 3px solid var(--c); border-radius: 14px; padding: 14px 16px; text-align: center; background: white; }
+.pid-cards .letter { font-size: 44px; font-weight: 800; color: var(--c); line-height: 1; }
+.pid-cards .q { font-size: 21px; font-weight: 700; margin-top: 8px; color: var(--c); }
+.pid-cards .a { font-size: 17px; margin-top: 8px; }
+.pid-cards .note { font-size: 15px; margin-top: 10px; opacity: 0.8; }
+</style>
 
 ---
 
@@ -902,7 +772,7 @@ clicks: 3
 </div>
 
 <div class="text-sm opacity-80" style="position: absolute; bottom: 14px; width: 90%; right: 5%; direction: rtl; text-align: center;">
-  מה קורה כש-P גדול מאוד? כש-D גדול מאוד? מה קורה עם רוח קבועה, עם I ובלעדיו?
+  לחצו "P בלבד", אחר כך "PD" ואז "PID". הפעילו רוח קבועה: מה קורה בלי I ועם I?
 </div>
 
 ---
@@ -989,7 +859,7 @@ clicks: 3
 <br>
 
 ## בקר PID: קפיץ, בולם זעזועים וזיכרון
-  #### נגזרת ואינטגרל שלמדתם בבית הספר מייצבים כל רחפן, רכב אוטונומי וטייס אוטומטי
+  #### רעיונות מהחשבון הדיפרנציאלי מייצבים כל רחפן, רכב אוטונומי וטייס אוטומטי
 
 <div style="position: absolute; left: 40px; top: 270px; text-align: center;">
     <img src="/math-is-fun.webp" width="250">
