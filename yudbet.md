@@ -410,15 +410,16 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 # מה יקרה אם כל המדחפים יפעלו באותו הכיוון?
 
 <div v-click>
-<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+<div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);">
 <div class="sketchfab-embed-wrapper"> <iframe title="flying-drone" 
+width="720" height="380"
 frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/671aa2d9139040d5995896f33a9d7a3a/embed?autospin=1&autostart=1&preload=1&transparent=1&ui_hint=0"> </iframe> </div>
 </div>
 
 <div v-motion
   :initial="{ y: 50, opacity: 0 }"
   :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 380px; top: 450px; font-size: 25px;"
+  style="position: absolute; bottom: 22px; left: 0; width: 100%; text-align: center; font-size: 25px;"
 >
 
 הרחפן יכנס לסבסוב 
@@ -431,20 +432,17 @@ frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen=
 
 # למה להליקופטר רגיל יש מדחף בזנב?
 
-<div style="position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);">
+<div style="position: absolute; left: 50%; top: 100px; transform: translateX(-50%);">
 <div class="sketchfab-embed-wrapper"> <iframe title="Trotter Fly chopper copter" frameborder="0" 
-width="800" height="400"  
+width="740" height="340"  
 allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/e79a07b4d48e49009d8ade1df7abc109/embed?autostart=1&preload=1&transparent=1"> </iframe> 
 </div>
-
 </div>
 
-<div v-click class="text-xl" style="position: absolute; bottom: 30px; width: 90%; right: 5%; direction: rtl; text-align: center; background: rgba(255,255,255,0.85); border-radius: 8px; padding: 6px;">
-  <b>מומנט תגובה:</b> המנוע מסובב את הרוטור לכיוון אחד, ולכן הרוטור מסובב את המנוע, ואיתו את כל גוף המסוק, לכיוון ההפוך
-  <br>
-  זה החוק השלישי של ניוטון, בגרסת הסיבוב. המדחף בזנב יוצר מומנט נגדי שמבטל את הסיבוב
+<div class="text-xl leading-relaxed" style="position: absolute; bottom: 26px; width: 90%; right: 5%; direction: rtl; text-align: center; text-wrap: balance;">
+  <p v-click style="margin: 0;">המנוע מסובב את הרוטור לכיוון אחד, ולכן הרוטור מסובב את המנוע, ואיתו את כל גוף המסוק, <b>לכיוון ההפוך</b></p>
+  <p v-click style="margin: 0;">המדחף בזנב דוחף את הזנב לצד השני, ומבטל את הסיבוב הזה</p>
 </div>
-
 
 ---
 
