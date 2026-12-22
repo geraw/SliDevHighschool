@@ -504,7 +504,7 @@ allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="au
   style="position: absolute; bottom: 24px; left: 0; width: 100%; text-align: center; font-size: 25px;"
 >
 
-נגביר את שני המדחפים המסתובבים בכיוון השעון ונחליש את שני האחרים
+נגביר את שני המדחפים המסתובבים נגד כיוון השעון ונחליש את שני האחרים
 
 </div>
 
