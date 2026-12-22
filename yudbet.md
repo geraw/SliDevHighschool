@@ -782,6 +782,12 @@ flowchart LR
 
 ---
 
+# מעגל משוב סגור: בהילוך איטי
+
+<ClosedLoopDemo />
+
+---
+
 # החיישנים: איך הרחפן יודע מה הזווית שלו?
 
 <div class="flex items-center justify-center gap-10" style="direction: rtl; margin-top: 10px;">
@@ -1013,64 +1019,8 @@ clicks: 3
 <br>
 
 ## בקר PID: קפיץ, בולם זעזועים וזיכרון
-  #### נגזרת ואינטגרל מכיתה י"ב מייצבים כל רחפן, רכב אוטונומי וטייס אוטומטי
+  #### נגזרת ואינטגרל שלמדתם בבית הספר מייצבים כל רחפן, רכב אוטונומי וטייס אוטומטי
 
 <div style="position: absolute; left: 40px; top: 270px; text-align: center;">
     <img src="/math-is-fun.webp" width="250">
-</div>
-
----
-
-# הוכחות אפס מידע
-
-
-*  אני רוצה להוכיח למוכר שאני בעלים של כרטיס האשראי שלי,
-  
-*   אני לא רוצה לתת לו את המספר המלא של הכרטיס. 
-  
-* מוכר המקבל את המספר המלא, יכול להשתמש בו כדי לבצע רכישות נוספות או להעביר את המידע לאחרים.
-
-* לכן, אני רוצה להוכיח למוכר שאני בעלים של הכרטיס בלי לתת לו מידע על המספר שלי. 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
-
-<div style="position: absolute; left: 440px; top: 280px; text-align: center;">
-    <img src="/creditcard.png" width="170">
-</div>
-
-* זהו עקרון של הוכחת אפס מידע - ניתן להוכיח שאני יודע משהו בלי לחשוף את המידע המלא.
-
-* זאת עוד דוגמה לשימוש במתמטיקה כדי לאפשר עולם טוב ובטוח יותר
-
----
-
-# הוכחת אפס מידע לחידת סודוקו
-
-<div style="position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/FfeXX6OLq8w?si=FE1ixnFy6EqWiIYE&clip=UgkxNeeN3Ngg2GFTEXavx9nYkQnf5HHinvdA&clipt=EITyBhirzQg&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-<div v-motion
-  :initial="{ y: 50, opacity: 0 }"
-  :enter="{ y: 0, opacity: 1 }"
-  style="position: absolute; left: 20%; bottom: 30px; transform: translateX(-100px); font-size: 30px; text-align: center;"
->
-  איך פגי תוכיח לויקטור שהיא יודעת איך לפתור חידת הסודוקו בלי לגלות לו מידע על הפתרון?
-</div>
----
-
-# פתרון
-
-
-<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center;">
-    <iframe width="560" height="315" 
-    src="https://www.youtube.com/embed/FfeXX6OLq8w?si=ar12VxykopFDHcrU&amp;clip=UgkxIb59bI7mV-QV_nIHRG9ad5vePNLmgR9f&amp;clipt=EPi6CRjYjw0&amp;rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
