@@ -652,7 +652,7 @@ clicks: 3
 
 --- 
 
-# הגיע זמן לקצת מתמטיקה 🧮➗
+# מגדירים משתנים
 
 <div style="position: absolute; left: 50%; transform: translateX(-50%); top: 110px;">
   <img src="/variables.svg" width="400">
