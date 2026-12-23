@@ -180,8 +180,12 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 # רובוט משחק טניס
 
-<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 88px;">
-  <video src="/tennis-robot.mp4" autoplay loop muted playsinline style="display: block; width: 800px; border-radius: 12px;"></video>
+<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 80px; width: 820px; text-align: center; direction: rtl;">
+  <video src="/tennis-robot.mp4" autoplay loop muted playsinline style="display: block; width: 640px; margin: 0 auto; border-radius: 12px;"></video>
+  <div style="margin-top: 16px; font-size: 24px; line-height: 1.4;">
+    <b>כאן כבר יש מערכת הרבה יותר מגיבה:</b><br/>
+    אי אפשר לדעת מראש איפה יהיה הכדור ולאן יעוף, והרובוט מסתדר עם זה לבד
+  </div>
 </div>
 
 ---
