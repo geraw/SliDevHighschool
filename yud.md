@@ -224,15 +224,8 @@ image: https://hips.hearstapps.com/pop.h-cdn.co/assets/16/17/980x556/gallery-146
 
 # רובוט משחק טניס
 
-<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 100px;">
-  <iframe
-    width="660"
-    height="440"
-    src="https://www.youtube.com/embed/3CR5y8qZf0Y?start=7&rel=0"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
+<div style="position: absolute; left: 50%; transform: translateX(-50%); top: 88px;">
+  <video src="/tennis-robot.mp4" autoplay loop muted playsinline style="display: block; width: 800px; border-radius: 12px;"></video>
 </div>
 
 ---
