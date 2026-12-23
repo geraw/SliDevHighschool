@@ -698,6 +698,8 @@ clicks: 3
 <ClosedLoopDemo />
 
 ---
+hide: true
+---
 
 # החיישנים: איך הרחפן יודע מה הזווית שלו?
 
